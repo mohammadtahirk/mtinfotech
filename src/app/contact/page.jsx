@@ -139,11 +139,6 @@ export default function Contact() {
               <input type="hidden" name="_subject" value="New Project Inquiry - Tahir's Portfolio" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
-              <input 
-                type="hidden" 
-                name="_autoresponse" 
-                value="Thank you for contacting Tahir Kalaiwala! I have received your message and project details. I will review your requirements and get back to you within 12-24 hours with project scope and estimates. If urgent, feel free to call or message me on WhatsApp at +91 6355744550. Portfolio: https://mtinfotech.vercel.app" 
-              />
 
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
