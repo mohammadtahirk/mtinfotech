@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from 'react'
 import CallFreeBtn from "../CommenElements/CallFreeBtn";
+import LinkedInIcon from "../CommenElements/LinkedInIcon";
 
 const Footer = () => {
   return (
@@ -82,6 +83,11 @@ const Footer = () => {
                                     <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
                                 </svg>
                             </Link>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/mo-tahir-kalaiwala-0519ab1b5/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn Profile" className="flex items-center justify-center w-12 h-12 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] hover:bg-[#252525] rounded-xl text-white/70 hover:text-[#0A66C2] transition-colors">
+                                <LinkedInIcon size={20} />
+                            </a>
                         </li>
                         <li>
                             <Link href="/projects" title="View Projects" className="flex items-center justify-center w-12 h-12 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] hover:bg-[#252525] rounded-xl text-white/70 hover:text-[#ffca9a] transition-colors">

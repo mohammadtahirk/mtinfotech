@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
+import LinkedInIcon from "../../../components/CommenElements/LinkedInIcon";
 
 export const metadata = {
   title: "About | ByMohammadTahir - Frontend Developer & Web Designer",
@@ -124,6 +125,13 @@ export default function About() {
             <div className="flex items-center justify-between text-white/70 py-1">
               <span>Email:</span>
               <a href="mailto:kalaiwalatahir@gmail.com" className="text-white font-medium hover:text-[#ffca9a] transition-colors break-all">kalaiwalatahir@gmail.com</a>
+            </div>
+            <div className="flex items-center justify-between text-white/70 py-1">
+              <span>LinkedIn:</span>
+              <a href="https://www.linkedin.com/in/mo-tahir-kalaiwala-0519ab1b5/" target="_blank" rel="noopener noreferrer" className="text-white font-medium hover:text-[#60a5fa] transition-colors inline-flex items-center gap-1.5">
+                <LinkedInIcon size={14} className="text-[#0A66C2]" />
+                <span>Connect on LinkedIn</span>
+              </a>
             </div>
             <div className="flex items-center justify-between text-white/70 py-1">
               <span>Availability:</span>
@@ -254,6 +262,15 @@ export default function About() {
             className="bg-[#242424] hover:bg-white hover:text-black text-white text-sm sm:text-base font-medium py-3 px-6 rounded-full transition-all duration-300"
           >
             Email: kalaiwalatahir@gmail.com
+          </a>
+          <a 
+            href="https://www.linkedin.com/in/mo-tahir-kalaiwala-0519ab1b5/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="bg-[#242424] hover:bg-[#0A66C2] text-white text-sm sm:text-base font-medium py-3 px-6 rounded-full transition-all duration-300 inline-flex items-center gap-2"
+          >
+            <LinkedInIcon size={18} />
+            <span>LinkedIn</span>
           </a>
         </div>
       </div>

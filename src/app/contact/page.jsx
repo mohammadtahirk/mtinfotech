@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
+import LinkedInIcon from "../../../components/CommenElements/LinkedInIcon";
 
 export default function Contact() {
   const [isSuccess, setIsSuccess] = useState(false);
@@ -37,7 +38,7 @@ export default function Contact() {
 
       <div className="max-w-5xl w-full mx-auto">
         {/* Contact Quick Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-10">
+        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-10">
           {/* Phone Card */}
           <a 
             href="tel:+916355744550" 
@@ -78,7 +79,7 @@ export default function Contact() {
             href="https://wa.me/916355744550?text=Hi%20ByMohammadTahir,%20I%20am%20interested%20in%20your%20web%20design%20and%20development%20services." 
             target="_blank" 
             rel="noopener noreferrer"
-            className="p-6 rounded-2xl bg-[#1b1b1b] shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] border border-white/5 hover:border-[#00ff88]/40 transition-all duration-300 group flex items-center gap-4 sm:col-span-2 lg:col-span-1"
+            className="p-6 rounded-2xl bg-[#1b1b1b] shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] border border-white/5 hover:border-[#00ff88]/40 transition-all duration-300 group flex items-center gap-4"
           >
             <div className="w-14 h-14 rounded-full bg-[#161616] flex items-center justify-center shadow-inner flex-shrink-0 group-hover:bg-[#00ff88]/10 transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#00ff88]">
@@ -89,6 +90,23 @@ export default function Contact() {
               <h4 className="text-white text-base font-semibold group-hover:text-[#00ff88] transition-colors">WhatsApp Chat</h4>
               <p className="text-white/80 font-medium text-sm mt-0.5">+91 6355744550</p>
               <span className="text-[11px] text-[#00ff88] font-medium">Quick text chat</span>
+            </div>
+          </a>
+
+          {/* LinkedIn Card */}
+          <a 
+            href="https://www.linkedin.com/in/mo-tahir-kalaiwala-0519ab1b5/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="p-6 rounded-2xl bg-[#1b1b1b] shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] border border-white/5 hover:border-[#0A66C2]/60 transition-all duration-300 group flex items-center gap-4"
+          >
+            <div className="w-14 h-14 rounded-full bg-[#161616] flex items-center justify-center shadow-inner flex-shrink-0 group-hover:bg-[#0A66C2]/15 transition-colors">
+              <LinkedInIcon size={24} className="text-[#0A66C2]" />
+            </div>
+            <div className="min-w-0">
+              <h4 className="text-white text-base font-semibold group-hover:text-[#60a5fa] transition-colors">LinkedIn</h4>
+              <p className="text-white/80 font-medium text-sm mt-0.5 truncate">Mo Tahir Kalaiwala</p>
+              <span className="text-[11px] text-[#60a5fa] font-medium">Connect professionally</span>
             </div>
           </a>
         </div>
