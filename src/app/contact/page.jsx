@@ -8,7 +8,7 @@ import LinkedInIcon from "../../../components/CommenElements/LinkedInIcon";
 export default function Contact() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [redirectUrl, setRedirectUrl] = useState("https://mtinfotech.vercel.app/contact?success=true");
+  const [redirectUrl, setRedirectUrl] = useState("https://bymohammadtahir.vercel.app/contact?success=true");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
