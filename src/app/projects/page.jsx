@@ -8,94 +8,72 @@ import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
 const projects = [
   {
     id: 1,
-    title: "ApexFlow SaaS Dashboard",
-    category: "Web Application",
-    tags: ["Next.js 14", "Tailwind CSS", "TypeScript", "Framer Motion"],
-    description: "An end-to-end cloud analytics dashboard built for data-heavy workflows with real-time graphs, dark mode interface, and responsive widget layout.",
-    impact: "+230% User Engagement",
-    speed: "99/100 PageSpeed",
+    title: "Vitacare Physio & Rehab",
+    category: "Elementor",
+    platformLabel: "WordPress • Elementor",
+    url: "https://vitacarephysio.com.au",
+    displayUrl: "vitacarephysio.com.au",
+    tags: ["WordPress", "Elementor", "Responsive Design", "Healthcare"],
+    description:
+      "Custom WordPress and Elementor website for an Australian physiotherapy and rehabilitation practice, crafted for clear service navigation, appointment accessibility, and mobile-first performance.",
     image: "/slide-1.jpg",
   },
   {
     id: 2,
-    title: "Lumina Studio Creative Agency",
-    category: "Landing Page",
-    tags: ["React.js", "GSAP", "Lenis Scroll", "Tailwind CSS"],
-    description: "An award-worthy portfolio website featuring fluid page transitions, dynamic cursor tracking, interactive WebGL light rays, and modular design.",
-    impact: "+180% Inbound Leads",
-    speed: "98/100 Mobile Speed",
+    title: "Quasar Systems",
+    category: "Webflow",
+    platformLabel: "Webflow",
+    url: "https://www.quasarsystems.tech/",
+    displayUrl: "quasarsystems.tech",
+    tags: ["Webflow", "Custom Interactions", "Fintech / Tech", "Responsive UI"],
+    description:
+      "High-contrast Webflow website for Quasar Systems, an automated capital management software platform, designed with sleek product storytelling, clear pricing tiers, and fluid desktop-to-mobile layouts.",
     image: "/history-work.jpg",
-  },
-  {
-    id: 3,
-    title: "Velox E-Commerce Headless Store",
-    category: "E-Commerce",
-    tags: ["Next.js", "Tailwind CSS", "Shopify API", "Stripe"],
-    description: "A lightning-fast headless e-commerce experience with instantaneous client filtering, cart drawer animations, and seamless mobile checkout.",
-    impact: "+45% Checkout Completion",
-    speed: "100/100 SEO Score",
-    image: "/about-us.jpg",
-  },
-  {
-    id: 4,
-    title: "NovaTech Enterprise Portal",
-    category: "Web Application",
-    tags: ["Next.js", "React", "Tailwind CSS", "Chart.js"],
-    description: "Enterprise management portal consolidating multiple business services into a clean, intuitive, and accessible interface for 50,000+ daily users.",
-    impact: "-40% Support Tickets",
-    speed: "100% Mobile Usability",
-    image: "/slide-1.jpg",
-  },
-  {
-    id: 5,
-    title: "Krypton Web3 Landing Experience",
-    category: "Landing Page",
-    tags: ["React.js", "Tailwind CSS", "Framer Motion", "WebGL"],
-    description: "High-octane cryptocurrency & DeFi landing experience with 3D elements, interactive token metrics, and dark aesthetic styling.",
-    impact: "120K+ Monthly Visits",
-    speed: "99/100 Performance",
-    image: "/history-work.jpg",
-  },
-  {
-    id: 6,
-    title: "UrbanCraft Architectural Portfolio",
-    category: "Portfolio",
-    tags: ["Next.js", "CSS Grid", "Tailwind CSS", "Lightbox"],
-    description: "Minimalist visual showcase for an international architecture firm, emphasizing high-resolution photography, minimal typography, and fast loading.",
-    impact: "Featured on CSS Design Awards",
-    speed: "97/100 Mobile Score",
-    image: "/about-us.jpg",
   },
 ];
 
-const categories = ["All", "Web Application", "Landing Page", "E-Commerce", "Portfolio"];
+const categories = [
+  "All",
+  "Figma To HTML",
+  "Elementor",
+  "Webflow",
+  "Framer",
+  "ReactJS/NextJS",
+];
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const filteredProjects = activeCategory === "All"
-    ? projects
-    : projects.filter(p => p.category === activeCategory);
+  const filteredProjects =
+    activeCategory === "All"
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
 
   return (
     <div className="py-8 sm:py-12 lg:py-16 container mx-auto px-0">
       {/* Page Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-        <Headings 
-          subTitle="Portfolio" 
-          subTitleClassName="text-[#00ffff]" 
-          title="Featured Projects &" 
-          innerTitle="Selected Works" 
+        <Headings
+          subTitle="Portfolio"
+          subTitleClassName="text-[#00ffff]"
+          title="Featured Projects &"
+          innerTitle="Selected Works"
         />
         <p className="text-white/60 text-sm sm:text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
-          A showcase of recent responsive web applications, SaaS dashboards, and landing pages designed and built by ByMohammadTahir.
+          A showcase of real-world client websites and digital experiences designed and built by ByMohammadTahir.
         </p>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+        <div
+          role="tablist"
+          aria-label="Project categories"
+          className="flex flex-wrap items-center justify-center gap-2 mt-8"
+        >
           {categories.map((cat) => (
             <button
               key={cat}
+              role="tab"
+              aria-selected={activeCategory === cat}
               onClick={() => setActiveCategory(cat)}
               className={`text-xs sm:text-sm font-medium py-2 px-4 rounded-full transition-all duration-200 cursor-pointer ${
                 activeCategory === cat
@@ -109,74 +87,118 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Projects Grid */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-        {filteredProjects.map((project) => (
-          <div
-            key={project.id}
-            className="shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl overflow-hidden border border-white/5 flex flex-col justify-between group hover:border-white/20 transition-all duration-300"
-          >
-            {/* Card Thumbnail */}
-            <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-[#161616]">
-              <Image 
-                src={project.image} 
-                alt={project.title}
-                fill
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1b1b1b] via-transparent to-transparent opacity-80" />
-              <div className="absolute top-4 left-4">
-                <span className="text-[11px] font-semibold uppercase tracking-wider bg-black/60 backdrop-blur-md text-[#ffca9a] px-3 py-1 rounded-full border border-white/10">
-                  {project.category}
-                </span>
-              </div>
-            </div>
-
-            {/* Card Body */}
-            <div className="p-6 flex-grow flex flex-col justify-between">
-              <div>
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#ffca9a] transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-white/60 leading-relaxed mb-4">
-                  {project.description}
-                </p>
-
-                {/* Tech Tags */}
-                <div className="flex flex-wrap gap-1.5 mb-6">
-                  {project.tags.map((tag, tIdx) => (
-                    <span 
-                      key={tIdx}
-                      className="text-[11px] text-white/80 bg-white/5 border border-white/5 px-2.5 py-1 rounded-md"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+      {/* Projects Grid / Empty State */}
+      {filteredProjects.length > 0 ? (
+        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-16">
+          {filteredProjects.map((project) => (
+            <div
+              key={project.id}
+              className="shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl overflow-hidden border border-white/5 flex flex-col justify-between group hover:border-white/20 transition-all duration-300"
+            >
+              {/* Card Thumbnail */}
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#161616] block"
+              >
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1b1b1b] via-transparent to-transparent opacity-80" />
+                <div className="absolute top-4 left-4">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider bg-black/70 backdrop-blur-md text-[#ffca9a] px-3 py-1 rounded-full border border-white/10">
+                    {project.platformLabel}
+                  </span>
                 </div>
-              </div>
+              </a>
 
-              {/* Metrics & Action Link */}
-              <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+              {/* Card Body */}
+              <div className="p-6 flex-grow flex flex-col justify-between">
                 <div>
-                  <span className="text-white/40 block text-[10px] uppercase">Outcome</span>
-                  <span className="text-[#00ff88] font-semibold">{project.impact}</span>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block"
+                  >
+                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-[#ffca9a] transition-colors">
+                      {project.title}
+                    </h3>
+                  </a>
+                  <p className="text-xs sm:text-sm text-white/60 leading-relaxed mb-4">
+                    {project.description}
+                  </p>
+
+                  {/* Tech Tags */}
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {project.tags.map((tag, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="text-[11px] text-white/80 bg-white/5 border border-white/5 px-2.5 py-1 rounded-md"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1 text-white hover:text-[#ffca9a] font-medium transition-colors"
-                >
-                  <span>Build This</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"/>
-                    <polyline points="7 7 17 7 17 17"/>
-                  </svg>
-                </Link>
+
+                {/* Live URL & Action Links */}
+                <div className="pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[#00ff88] hover:text-white font-semibold transition-colors"
+                  >
+                    <span>Visit {project.displayUrl}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </a>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1 text-white/70 hover:text-[#ffca9a] font-medium transition-colors"
+                  >
+                    <span>Start Similar Project</span>
+                  </Link>
+                </div>
               </div>
             </div>
+          ))}
+        </div>
+      ) : (
+        <div className="max-w-2xl mx-auto mb-16 p-8 sm:p-12 text-center shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl border border-white/5">
+          <span className="uppercase text-xs font-semibold tracking-wider text-[#ffca9a] bg-[#111] px-3.5 py-1 rounded-full inline-block mb-3">
+            {activeCategory}
+          </span>
+          <h3 className="text-xl sm:text-2xl font-semibold text-white mb-2">
+            More {activeCategory} projects coming soon
+          </h3>
+          <p className="text-xs sm:text-sm text-white/60 max-w-md mx-auto mb-6">
+            We are curating additional live {activeCategory} case studies for this showcase. View all available work or reach out for custom examples.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => setActiveCategory("All")}
+              className="bg-white text-black font-semibold text-xs sm:text-sm py-2.5 px-6 rounded-full hover:bg-[#ffca9a] transition-colors cursor-pointer"
+            >
+              View All Projects
+            </button>
+            <Link
+              href="/contact"
+              className="bg-[#242424] hover:bg-white hover:text-black text-white text-xs sm:text-sm font-medium py-2.5 px-6 rounded-full transition-colors"
+            >
+              Request Samples
+            </Link>
           </div>
-        ))}
-      </div>
+        </div>
+      )}
 
       {/* Development Process */}
       <div className="shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl p-6 sm:p-10 md:p-12 mb-16 border border-white/5">
@@ -227,8 +249,8 @@ export default function Projects() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <CallFreeBtn />
-          <Link 
-            href="/contact" 
+          <Link
+            href="/contact"
             className="bg-[#242424] hover:bg-white hover:text-black text-white text-sm sm:text-base font-medium py-3 px-6 rounded-full transition-all duration-300"
           >
             Start a Project
