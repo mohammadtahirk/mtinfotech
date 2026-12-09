@@ -55,7 +55,7 @@ const Heighlights = () => {
                 </div>
                 <div className="md:col-span-2">
                     <div className="h-full py-6 xl:pt-10 px-6 lg:px-12 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-xl flex flex-col justify-between">
-                        <p className="text-lg md:text-xl lg:text-2xl text-white leading-relaxed">“Collaborating with Tahir Kalaiwala on our SaaS dashboard and landing platform was exceptional. He delivers pixel-perfect, lightning-fast interfaces and is incredibly proactive with responsive design nuances.”</p>
+                        <p className="text-lg md:text-xl lg:text-2xl text-white leading-relaxed">“Collaborating with ByMohammadTahir on our SaaS dashboard and landing platform was exceptional. He delivers pixel-perfect, lightning-fast interfaces and is incredibly proactive with responsive design nuances.”</p>
                         <div>
                             <h4 className="text-4xl lg:text-6xl text-[#7e43fb] font-medium my-3 sm:my-5 xl:my-7" > 
                                 +230%

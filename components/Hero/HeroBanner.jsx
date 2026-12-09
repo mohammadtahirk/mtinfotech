@@ -21,7 +21,7 @@ const HeroBanner = () => {
               className='absolute rounded-full top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-full md:w-auto max-w-[270px] md:max-w-[328px]' 
               width={328} 
               height={328} 
-              alt="Tahir Kalaiwala" 
+              alt="ByMohammadTahir" 
               priority 
             />
           </div>

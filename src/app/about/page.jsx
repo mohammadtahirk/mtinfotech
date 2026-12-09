@@ -4,8 +4,8 @@ import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
 
 export const metadata = {
-  title: "About Tahir Kalaiwala | Frontend Developer & Web Designer",
-  description: "Learn more about Tahir Kalaiwala - Experienced Frontend Developer & UI/UX Designer specializing in React, Next.js, and modern web applications.",
+  title: "About | ByMohammadTahir - Frontend Developer & Web Designer",
+  description: "Learn more about ByMohammadTahir - Experienced Frontend Developer & UI/UX Designer specializing in React, Next.js, and modern web applications.",
 };
 
 const stats = [
@@ -92,7 +92,7 @@ export default function About() {
           innerTitle="Obsession for Code" 
         />
         <p className="text-white/60 text-sm sm:text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
-          I am Tahir Kalaiwala, a dedicated Frontend Developer & Web Designer with over 3 years of hands-on experience building beautiful, accessible, and responsive digital products.
+          Welcome to ByMohammadTahir — I am a dedicated Frontend Developer & Web Designer with over 3 years of hands-on experience building beautiful, accessible, and responsive digital products.
         </p>
       </div>
 
@@ -104,12 +104,12 @@ export default function About() {
               src="/user-img.png" 
               width={200} 
               height={200} 
-              alt="Tahir Kalaiwala" 
+              alt="ByMohammadTahir" 
               className="w-full h-full object-cover"
               priority
             />
           </div>
-          <h3 className="text-2xl font-bold text-white mb-1">Tahir Kalaiwala</h3>
+          <h3 className="text-2xl font-bold text-white mb-1">ByMohammadTahir</h3>
           <p className="text-[#ffca9a] text-sm font-medium mb-4">Frontend Developer & UI/UX Specialist</p>
           
           <div className="w-full pt-4 border-t border-white/5 space-y-2 text-xs sm:text-sm text-left">

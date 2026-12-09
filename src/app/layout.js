@@ -6,8 +6,8 @@ import Header from "../../components/Header";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Tahir Kalaiwala | Frontend Developer & Web Designer Portfolio",
-  description: "Official portfolio of Tahir Kalaiwala - Web Designer & Frontend Developer specializing in React.js, Next.js, and responsive UI design. Contact: +91 6355744550 | kalaiwalatahir@gmail.com",
+  title: "ByMohammadTahir | Frontend Developer & Web Designer",
+  description: "Official portfolio of ByMohammadTahir - Web Designer & Frontend Developer specializing in React.js, Next.js, and responsive UI design. Contact: +91 6355744550 | kalaiwalatahir@gmail.com",
 };
 
 export default function RootLayout({ children }) {

@@ -88,7 +88,7 @@ export default function Projects() {
           innerTitle="Selected Works" 
         />
         <p className="text-white/60 text-sm sm:text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
-          A showcase of recent responsive web applications, SaaS dashboards, and landing pages designed and built by Tahir Kalaiwala.
+          A showcase of recent responsive web applications, SaaS dashboards, and landing pages designed and built by ByMohammadTahir.
         </p>
 
         {/* Filter Tabs */}
@@ -223,7 +223,7 @@ export default function Projects() {
       <div className="shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-gradient-to-r from-[#1b1b1b] via-[#202020] to-[#1b1b1b] rounded-2xl p-6 sm:p-10 text-center border border-white/5">
         <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-3">Like what you see?</h3>
         <p className="text-white/60 text-sm sm:text-base max-w-lg mx-auto mb-6">
-          Let’s discuss your next idea. Call Tahir directly or book a free consultation call today.
+          Let’s discuss your next idea. Call ByMohammadTahir directly or book a free consultation call today.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <CallFreeBtn />

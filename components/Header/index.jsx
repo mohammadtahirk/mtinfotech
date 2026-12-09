@@ -47,7 +47,7 @@ export default function Header({ id }) {
                 <nav className="flex items-center justify-between">
                     {/* Logo */}
                     <Link href={'/'} className="text-xl font-bold text-white tracking-tight">
-                        Tahir's Portfolio
+                        ByMohammadTahir
                     </Link>
 
                     {/* Menu Items */}

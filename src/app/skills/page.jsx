@@ -4,8 +4,8 @@ import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
 
 export const metadata = {
-  title: "Skills & Expertise | Tahir Kalaiwala - Frontend Developer",
-  description: "Explore technical skills, frameworks, and design capabilities of Tahir Kalaiwala - React.js, Next.js, Tailwind CSS, JavaScript, and UI/UX engineering.",
+  title: "Skills & Expertise | ByMohammadTahir - Frontend Developer",
+  description: "Explore technical skills, frameworks, and design capabilities of ByMohammadTahir - React.js, Next.js, Tailwind CSS, JavaScript, and UI/UX engineering.",
 };
 
 const skillCategories = [
@@ -174,7 +174,7 @@ export default function Skills() {
             href="/contact" 
             className="bg-[#242424] hover:bg-white hover:text-black text-white text-sm sm:text-base font-medium py-3 px-6 rounded-full transition-all duration-300"
           >
-            Contact Tahir (+91 6355744550)
+            Contact ByMohammadTahir (+91 6355744550)
           </Link>
         </div>
       </div>

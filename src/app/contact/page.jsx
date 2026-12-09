@@ -26,7 +26,7 @@ export default function Contact() {
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
         <Headings 
           title="Contact" 
-          innerTitle="Tahir" 
+          innerTitle="ByMohammadTahir" 
           subTitle="Let's Talk" 
           subTitleClassName="text-[#ffca9a]" 
         />
@@ -75,7 +75,7 @@ export default function Contact() {
 
           {/* WhatsApp Card */}
           <a 
-            href="https://wa.me/916355744550?text=Hi%20Tahir,%20I%20am%20interested%20in%20your%20web%20design%20and%20development%20services." 
+            href="https://wa.me/916355744550?text=Hi%20ByMohammadTahir,%20I%20am%20interested%20in%20your%20web%20design%20and%20development%20services." 
             target="_blank" 
             rel="noopener noreferrer"
             className="p-6 rounded-2xl bg-[#1b1b1b] shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] border border-white/5 hover:border-[#00ff88]/40 transition-all duration-300 group flex items-center gap-4 sm:col-span-2 lg:col-span-1"
@@ -99,7 +99,7 @@ export default function Contact() {
             <div>
               <h3 className="text-2xl font-bold text-white">Send a Message</h3>
               <p className="text-xs sm:text-sm text-white/50 mt-1">
-                Fill out the form below to deliver your message directly to Tahir's email.
+                Fill out the form below to deliver your message directly to ByMohammadTahir's email.
               </p>
             </div>
             <div className="text-xs text-white/40 flex items-center gap-2">
@@ -117,7 +117,7 @@ export default function Contact() {
               </div>
               <h4 className="text-2xl font-bold text-white mb-2">Message Sent Successfully!</h4>
               <p className="text-white/70 max-w-md mx-auto text-sm sm:text-base mb-6">
-                Thank you for reaching out! Your message has been submitted to Tahir at <span className="text-white font-medium">kalaiwalatahir@gmail.com</span>. He will respond to your email shortly.
+                Thank you for reaching out! Your message has been submitted to ByMohammadTahir at <span className="text-white font-medium">kalaiwalatahir@gmail.com</span>. We will respond to your email shortly.
               </p>
               <Link 
                 href="/contact" 
@@ -136,7 +136,7 @@ export default function Contact() {
             >
               {/* FormSubmit Configuration Fields */}
               <input type="hidden" name="_next" value={redirectUrl} />
-              <input type="hidden" name="_subject" value="New Project Inquiry - Tahir's Portfolio" />
+              <input type="hidden" name="_subject" value="New Project Inquiry - ByMohammadTahir" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
 

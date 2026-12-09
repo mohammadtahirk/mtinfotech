@@ -10,7 +10,7 @@ export default function FAQ() {
             </div>
             <div className="flex flex-col gap-4 mt-10 sm:mt-14 max-w-3xl mx-auto">
                 <Accordian 
-                    title={'What technologies does Tahir specialize in?'} 
+                    title={'What technologies does ByMohammadTahir specialize in?'} 
                     answer={'I specialize in frontend technologies including React.js, Next.js (App & Pages Router), JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS, Bootstrap, Framer Motion, and GSAP. I also have deep experience converting Figma & Adobe XD designs into responsive, clean code.'} 
                 />
                 <Accordian 

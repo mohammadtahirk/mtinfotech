@@ -17,13 +17,13 @@ const Footer = () => {
                             src="/user-img.png" 
                             width={128} 
                             height={128} 
-                            alt="Tahir Kalaiwala" 
+                            alt="ByMohammadTahir" 
                             className="w-full h-full object-cover"
                         />
                     </div>
 
                     <div>
-                        <h3 className="text-2xl lg:text-3xl font-semibold text-white mb-2">Tahir Kalaiwala</h3>
+                        <h3 className="text-2xl lg:text-3xl font-semibold text-white mb-2">ByMohammadTahir</h3>
                         <p className="text-xs uppercase tracking-wider text-[#ffca9a] font-medium mb-3">Frontend Developer & Web Designer</p>
                         <p className="text-sm lg:text-base text-white/70 leading-relaxed max-w-xs mx-auto">
                             I transform designs into pixel-perfect, responsive, and high-performance digital experiences.
@@ -120,7 +120,7 @@ const Footer = () => {
                 </div>
 
                 <div className="pt-8 mt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-white/40 gap-2">
-                    <p>© {new Date().getFullYear()} Tahir Kalaiwala. All rights reserved.</p>
+                    <p>© {new Date().getFullYear()} ByMohammadTahir. All rights reserved.</p>
                     <p>Designed & Built with Next.js & Tailwind CSS</p>
                 </div>
             </div>
