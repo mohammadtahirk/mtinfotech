@@ -12,7 +12,7 @@ const projects = [
     category: "Elementor",
     platformLabel: "WordPress • Elementor",
     url: "https://vitacarephysio.com.au",
-    displayUrl: "vitacarephysio.com.au",
+    actionLabel: "Visit vitacarephysio.com.au",
     tags: ["WordPress", "Elementor", "Responsive Design", "Healthcare"],
     description:
       "Custom WordPress and Elementor website for an Australian physiotherapy and rehabilitation practice, crafted for clear service navigation, appointment accessibility, and mobile-first performance.",
@@ -24,16 +24,41 @@ const projects = [
     category: "Webflow",
     platformLabel: "Webflow",
     url: "https://www.quasarsystems.tech/",
-    displayUrl: "quasarsystems.tech",
+    actionLabel: "Visit quasarsystems.tech",
     tags: ["Webflow", "Custom Interactions", "Fintech / Tech", "Responsive UI"],
     description:
       "High-contrast Webflow website for Quasar Systems, an automated capital management software platform, designed with sleek product storytelling, clear pricing tiers, and fluid desktop-to-mobile layouts.",
     image: "/history-work.jpg",
   },
+  {
+    id: 3,
+    title: "Mint Internationals UI/UX",
+    category: "UI/UX Figma",
+    platformLabel: "Figma • UI/UX Design",
+    url: "https://www.figma.com/design/3fJAtdGF5NafomcujpY2E3/mintinternationals?node-id=0-1&p=f&t=q6AG6uOjAJ2ZMn9S-0",
+    actionLabel: "View Figma Design",
+    tags: ["Figma", "UI/UX Design", "Web Design", "Layout System"],
+    description:
+      "UI/UX web design concept created in Figma for Mint Internationals, featuring clean visual hierarchy, structured content sections, and responsive layout framing.",
+    image: "/about-us.jpg",
+  },
+  {
+    id: 4,
+    title: "Landing Page UI/UX Concept",
+    category: "UI/UX Figma",
+    platformLabel: "Figma • UI/UX Design",
+    url: "https://www.figma.com/design/48ecmLkaK9CEbPIrzPS6LF/Landing-page--Copy-?node-id=0-1&p=f&t=VVGFb9ybGVkhoHUE-0",
+    actionLabel: "View Figma Design",
+    tags: ["Figma", "Landing Page", "UI/UX Design", "Visual Design"],
+    description:
+      "Modern landing page UI/UX crafted in Figma with conversion-oriented hero styling, clean component spacing, and clear call-to-action sections.",
+    image: "/slide-1.jpg",
+  },
 ];
 
 const categories = [
   "All",
+  "UI/UX Figma",
   "Figma To HTML",
   "Elementor",
   "Webflow",
@@ -155,7 +180,7 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-[#00ff88] hover:text-white font-semibold transition-colors"
                   >
-                    <span>Visit {project.displayUrl}</span>
+                    <span>{project.actionLabel}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="7" y1="17" x2="17" y2="7" />
                       <polyline points="7 7 17 7 17 17" />
