@@ -42,15 +42,15 @@ export default function HalftoneWordmark({
       width = Math.max(240, Math.floor(rect.width));
       const isCompact = width < 520;
       const lines = isCompact ? text.split(' ') : [text];
-      spacing = width < 420 ? 5 : width < 760 ? 5.5 : 6.5;
+      spacing = width < 420 ? 4.5 : width < 760 ? 5 : 5.5;
 
-      // Determine font size so the wordmark fills cleanly with breathing room
+      // Determine font size so the wordmark fills cleanly with bold presence
       const maxLineChars = Math.max(...lines.map((l) => l.length));
       const targetFont = Math.min(
-        width < 520 ? width * 0.2 : width / (maxLineChars * 0.56),
-        148
+        width < 520 ? width * 0.22 : width / (maxLineChars * 0.53),
+        164
       );
-      const fontSize = Math.max(36, Math.round(targetFont));
+      const fontSize = Math.max(40, Math.round(targetFont));
       const lineHeight = fontSize * 0.96;
       height = Math.ceil(lines.length * lineHeight + fontSize * 0.34);
 
@@ -75,7 +75,7 @@ export default function HalftoneWordmark({
         .getPropertyValue('--font-display')
         .trim();
       const family = displayFont || '"Bricolage Grotesque", system-ui, sans-serif';
-      octx.font = `600 ${fontSize}px ${family}`;
+      octx.font = `700 ${fontSize}px ${family}`;
 
       const totalBlockH = lines.length * lineHeight;
       const topY = (height - totalBlockH) / 2 + lineHeight / 2;
@@ -103,7 +103,7 @@ export default function HalftoneWordmark({
           const px = Math.floor(x);
           const py = Math.floor(y);
           const alpha = img[(py * width + px) * 4 + 3];
-          if (alpha > 95) {
+          if (alpha > 65) {
             dots.push({ x, y, a: alpha / 255 });
           }
         }
@@ -120,7 +120,7 @@ export default function HalftoneWordmark({
         ? pointerRef.current.y * height
         : height * 0.52;
 
-      const radius = Math.max(115, width * 0.19);
+      const radius = Math.max(150, width * 0.24);
       const ink = getInk();
       ctx.fillStyle = ink;
 
@@ -132,8 +132,8 @@ export default function HalftoneWordmark({
         const influence = Math.max(0, 1 - dist / radius);
         const wave = influence * influence;
 
-        const r = spacing * (0.145 + wave * 0.34) * d.a;
-        const alpha = 0.24 + wave * 0.76;
+        const r = spacing * (0.24 + wave * 0.25) * d.a;
+        const alpha = 0.46 + wave * 0.54;
 
         ctx.globalAlpha = alpha;
         ctx.beginPath();
