@@ -54,15 +54,11 @@ export default function Statement() {
                   className="object-cover object-center"
                 />
               </div>
-              <div className="min-w-0">
-                <Image
-                  src="/signature.png"
-                  width={150}
-                  height={79}
-                  alt="Mohammad Tahir signature"
-                  className="signature-ink h-12 sm:h-14 w-auto object-contain select-none -rotate-2"
-                />
-              </div>
+              <p className="font-hand text-2xl sm:text-[26px] leading-[0.95] text-ink-2 -rotate-6 select-none">
+                Your
+                <br />
+                Designer
+              </p>
             </div>
 
             <p className="text-sm sm:text-[15px] text-ink-2 leading-relaxed">

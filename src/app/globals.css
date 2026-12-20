@@ -170,16 +170,6 @@ html.lenis body {
   filter: none;
 }
 
-/* Theme-aware personal signature PNG (stored as dark #111110 ink) */
-:root .signature-ink,
-[data-theme="light"] .signature-ink {
-  filter: none;
-}
-
-[data-theme="dark"] .signature-ink {
-  filter: invert(1) brightness(0.95);
-}
-
 /* Marquee ticker fade mask & pause-on-hover */
 .ticker-mask {
   -webkit-mask-image: linear-gradient(
