@@ -81,15 +81,12 @@ const WorkHistory = () => {
           {STATS.map((item, idx) => (
             <div
               key={item.label}
-              className={`py-6 sm:py-8 px-4 sm:px-6 ${
-                idx < 2 ? "border-b border-border lg:border-b-0" : ""
-              } ${
-                idx % 2 === 1 ? "border-l border-border" : ""
-              } ${
-                idx > 0 ? "lg:border-l lg:border-border" : ""
-              }`}
+              className={`py-6 sm:py-8 px-4 sm:px-6 ${idx < 2 ? "border-b border-border lg:border-b-0" : ""
+                } ${idx % 2 === 1 ? "border-l border-border" : ""
+                } ${idx > 0 ? "lg:border-l lg:border-border" : ""
+                }`}
             >
-              <p className="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-none text-foreground tracking-tight">
+              <p className="font-display font-medium text-4xl sm:text-5xl lg:text-[56px] leading-none text-foreground tracking-[-0.045em]">
                 {item.value}
               </p>
               <p className="mt-3 text-sm font-medium text-foreground">{item.label}</p>

@@ -22,7 +22,7 @@ const Heighlights = () => {
             <div>
               <span
                 aria-hidden="true"
-                className="font-serif text-7xl sm:text-8xl leading-[0.6] text-accent select-none block mb-4"
+                className="font-display font-light text-7xl sm:text-8xl leading-[0.6] text-accent select-none block mb-4"
               >
                 &ldquo;
               </span>
@@ -63,7 +63,7 @@ const Heighlights = () => {
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] opacity-65">
                 Measured Result
               </span>
-              <p className="font-serif text-6xl sm:text-7xl lg:text-[78px] leading-none mt-4 text-[#ff8452]">
+              <p className="font-display font-medium text-6xl sm:text-7xl lg:text-[78px] leading-none tracking-[-0.05em] mt-4 text-[#ff8452]">
                 {TESTIMONIAL.metric}
               </p>
               <p className="mt-4 text-sm sm:text-base opacity-80 leading-relaxed max-w-xs">

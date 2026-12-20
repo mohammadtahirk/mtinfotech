@@ -50,11 +50,11 @@ const HeroBanner = () => {
             <p className="font-mono text-xs sm:text-[13px] text-ink-muted mb-4 sm:mb-5">
               {SITE.role} — Crafting interfaces since 2020
             </p>
-            <h1 className="text-[clamp(2.5rem,7.2vw,6.15rem)] font-semibold tracking-[-0.045em] leading-[0.96] text-foreground">
+            <h1 className="font-display text-[clamp(2.5rem,7.2vw,6.15rem)] font-medium tracking-[-0.05em] leading-[0.94] text-foreground">
               Web designer
               <span className="block">
                 &amp;{" "}
-                <span className="font-serif italic font-normal tracking-[-0.015em] text-accent">
+                <span className="font-display font-light tracking-[-0.045em] text-accent">
                   frontend
                 </span>{" "}
                 craft.

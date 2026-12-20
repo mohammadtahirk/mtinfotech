@@ -144,7 +144,7 @@ export default function Projects() {
                           {project.title}
                         </h2>
                       </Link>
-                      <p className="mt-2 font-serif italic text-xl text-ink-2">
+                      <p className="mt-2 font-display font-light text-lg sm:text-xl text-ink-muted tracking-[-0.02em]">
                         {project.headlineAccent}
                       </p>
                       <p className="mt-4 text-sm text-ink-2 leading-relaxed">
@@ -332,7 +332,7 @@ export default function Projects() {
             </p>
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground">
               What are you{" "}
-              <span className="font-serif italic font-normal text-accent">
+              <span className="font-display font-light text-accent">
                 building?
               </span>
             </h2>

@@ -61,9 +61,16 @@
   body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), "Inter Tight", system-ui, sans-serif;
     overflow-x: clip;
     transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
   }
 
   ::selection {

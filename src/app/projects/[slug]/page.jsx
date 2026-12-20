@@ -47,7 +47,7 @@ export default function ProjectDetail({ params }) {
             </div>
             <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.04em] leading-[1.02] text-foreground">
               {project.headline}{" "}
-              <span className="font-serif italic font-normal text-ink-2">
+              <span className="font-display font-light text-ink-muted">
                 {project.headlineAccent}
               </span>
             </h1>
@@ -126,7 +126,7 @@ export default function ProjectDetail({ params }) {
             </p>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-foreground mb-5">
               What made this build{" "}
-              <span className="font-serif italic font-normal text-ink-2">effective.</span>
+              <span className="font-display font-light text-ink-muted">effective.</span>
             </h2>
             <ul className="space-y-4">
               {project.highlights.map((item) => (
@@ -155,7 +155,7 @@ export default function ProjectDetail({ params }) {
             </p>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-foreground mb-5">
               From brief to{" "}
-              <span className="font-serif italic font-normal text-ink-2">delivery.</span>
+              <span className="font-display font-light text-ink-muted">delivery.</span>
             </h2>
             <div className="border-t border-border divide-y divide-border">
               {project.process.map((step) => (
@@ -182,7 +182,7 @@ export default function ProjectDetail({ params }) {
           <div className="flex items-center justify-between gap-4 mb-8">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-foreground">
               More case{" "}
-              <span className="font-serif italic font-normal text-ink-2">studies</span>
+              <span className="font-display font-light text-ink-muted">studies</span>
             </h2>
             <Link
               href="/projects"
@@ -223,7 +223,7 @@ export default function ProjectDetail({ params }) {
             </p>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-foreground">
               Let&apos;s build your next{" "}
-              <span className="font-serif italic font-normal text-accent">
+              <span className="font-display font-light text-accent">
                 digital product.
               </span>
             </h2>

@@ -23,9 +23,9 @@ const Footer = () => {
               <span className="w-2 h-2 rounded-full bg-status" />
               Open for new projects
             </p>
-            <h2 className="text-[clamp(2.5rem,7vw,5.75rem)] font-semibold tracking-[-0.045em] leading-[0.95] text-white">
+            <h2 className="font-display text-[clamp(2.5rem,7vw,5.75rem)] font-medium tracking-[-0.05em] leading-[0.94] text-white">
               Let&apos;s{" "}
-              <span className="font-serif italic font-normal text-[#ff8452]">
+              <span className="font-display font-light text-[#ff8452]">
                 build
               </span>{" "}
               together.

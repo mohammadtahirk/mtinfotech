@@ -59,7 +59,7 @@ export default function FeaturedWork() {
                   <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-[1.1] text-foreground group-hover:text-accent transition-colors">
                     {project.title}
                   </h3>
-                  <p className="mt-2 font-serif italic text-xl sm:text-2xl text-ink-2 leading-snug">
+                  <p className="mt-2 font-display font-light text-lg sm:text-xl text-ink-muted leading-snug tracking-[-0.02em]">
                     {project.headlineAccent}
                   </p>
                   <p className="mt-4 text-sm text-ink-2 leading-relaxed line-clamp-2">

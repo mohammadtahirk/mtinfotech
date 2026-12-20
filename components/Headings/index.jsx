@@ -33,13 +33,13 @@ export default function Headings({
       {title && (
         <Tag
           className={cn(
-            "mt-3 text-foreground text-3xl sm:text-4xl lg:text-[46px] xl:text-[54px] font-semibold tracking-[-0.035em] leading-[1.03]",
+            "mt-3 font-display text-foreground text-3xl sm:text-4xl lg:text-[46px] xl:text-[54px] font-medium tracking-[-0.045em] leading-[0.98]",
             titleClassName
           )}
         >
           {title}{" "}
           {innerTitle && (
-            <span className="font-serif italic font-normal text-ink-2 tracking-[-0.01em]">
+            <span className="font-display font-light text-ink-muted tracking-[-0.04em]">
               {innerTitle}
             </span>
           )}

@@ -109,7 +109,7 @@ export default function Skills() {
             </span>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-foreground">
               Need these skills on your{" "}
-              <span className="font-serif italic font-normal text-accent">
+              <span className="font-display font-light text-accent">
                 next project?
               </span>
             </h2>

@@ -105,7 +105,7 @@ export default function About() {
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] leading-[1.15] text-foreground mb-6">
                 Bridging the gap between{" "}
-                <span className="font-serif italic font-normal text-ink-2">
+                <span className="font-display font-light text-ink-muted">
                   creative visual design
                 </span>{" "}
                 and reliable engineering.
@@ -147,15 +147,12 @@ export default function About() {
           {STATS.map((item, idx) => (
             <div
               key={item.label}
-              className={`py-6 sm:py-8 px-4 sm:px-6 ${
-                idx < 2 ? "border-b border-border lg:border-b-0" : ""
-              } ${
-                idx % 2 === 1 ? "border-l border-border" : ""
-              } ${
-                idx > 0 ? "lg:border-l lg:border-border" : ""
-              }`}
+              className={`py-6 sm:py-8 px-4 sm:px-6 ${idx < 2 ? "border-b border-border lg:border-b-0" : ""
+                } ${idx % 2 === 1 ? "border-l border-border" : ""
+                } ${idx > 0 ? "lg:border-l lg:border-border" : ""
+                }`}
             >
-              <p className="font-serif text-4xl sm:text-5xl text-foreground leading-none">
+              <p className="font-display font-medium text-4xl sm:text-5xl text-foreground leading-none tracking-[-0.045em]">
                 {item.value}
               </p>
               <p className="mt-2.5 text-sm font-medium text-foreground">{item.label}</p>
@@ -235,7 +232,7 @@ export default function About() {
             </p>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-foreground">
               Want to work on your{" "}
-              <span className="font-serif italic font-normal text-accent">
+              <span className="font-display font-light text-accent">
                 next project?
               </span>
             </h2>

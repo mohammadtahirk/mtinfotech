@@ -12,9 +12,9 @@ export default function Statement() {
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted block mb-5">
               Philosophy
             </span>
-            <p className="text-2xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-medium tracking-[-0.03em] leading-[1.12] text-foreground">
+            <p className="font-display text-2xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-medium tracking-[-0.04em] leading-[1.08] text-foreground">
               Great websites don&apos;t need louder effects. They need{" "}
-              <span className="font-serif italic font-normal text-accent">
+              <span className="font-display font-light text-accent">
                 sharper structure,
               </span>{" "}
               responsive precision, and code that feels effortless on every screen.
