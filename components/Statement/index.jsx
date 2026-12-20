@@ -32,19 +32,19 @@ export default function Statement() {
           </p>
         </div>
 
-        {/* Bottom Signature Row: Interactive Halftone Wordmark + Mini Portrait Note */}
+        {/* Bottom Signature Row: Interactive Halftone Wordmark + Mini Portrait + Real Signature */}
         <div className="mt-10 sm:mt-14 lg:mt-16 pt-8 sm:pt-10 border-t border-border grid lg:grid-cols-12 gap-8 lg:gap-8 items-end">
           {/* Left: Interactive Halftone Dot Wordmark */}
           <FadeUp className="lg:col-span-8 xl:col-span-9 min-w-0">
             <HalftoneWordmark text="mohammad tahir" />
           </FadeUp>
 
-          {/* Right: Avatar + Handwritten Label + Personal Note */}
+          {/* Right: Avatar + Authentic Handwritten Signature + Personal Note */}
           <FadeUp
             delay={0.15}
             className="lg:col-span-4 xl:col-span-3 flex flex-col gap-5 max-w-xs"
           >
-            <div className="flex items-center gap-3.5">
+            <div className="flex items-center gap-4">
               <div className="relative w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full overflow-hidden bg-black ring-1 ring-border flex-shrink-0">
                 <Image
                   src="/user-img.png"
@@ -54,11 +54,15 @@ export default function Statement() {
                   className="object-cover object-center"
                 />
               </div>
-              <p className="font-hand text-2xl sm:text-[26px] leading-[0.95] text-ink-2 -rotate-6 select-none">
-                Your
-                <br />
-                Designer
-              </p>
+              <div className="min-w-0">
+                <Image
+                  src="/signature.png"
+                  width={150}
+                  height={79}
+                  alt="Mohammad Tahir signature"
+                  className="signature-ink h-12 sm:h-14 w-auto object-contain select-none -rotate-2"
+                />
+              </div>
             </div>
 
             <p className="text-sm sm:text-[15px] text-ink-2 leading-relaxed">
