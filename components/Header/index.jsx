@@ -37,10 +37,9 @@ export default function Header({ id }) {
   return (
     <header
       id={id}
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "py-2.5 sm:py-3 bg-background/85 backdrop-blur-md border-b border-border/70"
-          : "py-4 sm:py-5 bg-transparent border-b border-transparent"
+      data-scrolled={scrolled}
+      className={`site-header-glass fixed top-0 inset-x-0 z-50 ${
+        scrolled ? "py-2.5 sm:py-3" : "py-4 sm:py-5"
       }`}
     >
       <div className="container mx-auto">
@@ -59,7 +58,7 @@ export default function Header({ id }) {
                   className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap ${
                     active
                       ? "bg-foreground text-background"
-                      : "text-ink-2 hover:text-foreground hover:bg-surface-muted/70"
+                      : "text-ink-2 hover:text-foreground hover:bg-surface-muted"
                   }`}
                 >
                   <span>{item.name}</span>

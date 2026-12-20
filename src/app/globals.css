@@ -125,9 +125,39 @@ html.lenis body {
 /* Glass floating pill surface */
 .pill-glass {
   background-color: var(--pill-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--line);
+}
+
+/* Smooth frosted-glass blur header on scroll (works in both light & dark modes) */
+.site-header-glass {
+  background-color: transparent;
+  backdrop-filter: blur(0px) saturate(100%);
+  -webkit-backdrop-filter: blur(0px) saturate(100%);
+  border-bottom: 1px solid transparent;
+  box-shadow: 0 10px 30px -22px transparent;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header-glass[data-scrolled="true"] {
+  background-color: rgba(246, 244, 238, 0.72);
+  background-color: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 30px -22px rgba(17, 17, 16, 0.22);
+}
+
+[data-theme="dark"] .site-header-glass[data-scrolled="true"] {
+  background-color: rgba(15, 15, 14, 0.7);
+  background-color: color-mix(in srgb, var(--bg) 70%, transparent);
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.65);
 }
 
 /* Theme-aware monochrome social SVGs (stored as white paths) */
