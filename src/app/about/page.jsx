@@ -1,279 +1,265 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
 import LinkedInIcon from "../../../components/CommenElements/LinkedInIcon";
+import { SITE, STATS, TIMELINE, VALUES } from "@/data/portfolio";
 
 export const metadata = {
   title: "About | ByMohammadTahir - Frontend Developer & Web Designer",
-  description: "Learn more about ByMohammadTahir - Experienced Frontend Developer & UI/UX Designer specializing in React, Next.js, and modern web applications.",
+  description:
+    "Learn more about ByMohammadTahir - Experienced Frontend Developer & UI/UX Designer specializing in React, Next.js, and modern web applications.",
 };
-
-const stats = [
-  { label: "Years of Experience", value: "3+" },
-  { label: "Successful Projects", value: "25+" },
-  { label: "Client Satisfaction", value: "99%" },
-  { label: "Responsive Guarantee", value: "100%" },
-];
-
-const values = [
-  {
-    title: "Pixel-Perfect Precision",
-    description: "Every pixel, spacing unit, and font weight in Figma is respected and faithfully coded with precision.",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#ffca9a]">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="22" y1="12" x2="18" y2="12"/>
-        <line x1="6" y1="12" x2="2" y2="12"/>
-        <line x1="12" y1="6" x2="12" y2="2"/>
-        <line x1="12" y1="22" x2="12" y2="18"/>
-      </svg>
-    ),
-  },
-  {
-    title: "Mobile-First Philosophy",
-    description: "Flawless performance and aesthetics on small mobile screens, mid-sized tablets, laptops, and ultra-wide desktops.",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#00ffff]">
-        <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
-        <path d="M12 18h.01"/>
-      </svg>
-    ),
-  },
-  {
-    title: "Performance & SEO",
-    description: "Clean semantic markup, optimized asset delivery, zero bundle bloat, and top Core Web Vitals rankings.",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#7e43fb]">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-      </svg>
-    ),
-  },
-  {
-    title: "Clear Communication",
-    description: "Regular updates, prompt responses, and transparent collaboration from project kick-off to post-launch support.",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#00ff88]">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      </svg>
-    ),
-  },
-];
-
-const timeline = [
-  {
-    year: "2023 - Present",
-    role: "Senior Frontend Engineer & Designer",
-    company: "Freelance & Independent Contractor",
-    description: "Architecting high-converting Next.js applications, custom component libraries, and interactive design systems for clients worldwide.",
-  },
-  {
-    year: "2021 - 2023",
-    role: "Frontend Developer",
-    company: "Digital Agencies & Tech Ventures",
-    description: "Built scalable web interfaces with React, Tailwind CSS, and headless CMS integrations. Mentored team members on responsive development.",
-  },
-  {
-    year: "2020 - 2021",
-    role: "Junior Web Designer & UI Developer",
-    company: "Creative Studio",
-    description: "Designed wireframes, converted client requirements into intuitive UI mockups, and coded cross-browser responsive layouts in HTML5/CSS3/JavaScript.",
-  },
-];
 
 export default function About() {
   return (
-    <div className="py-8 sm:py-12 lg:py-16 container mx-auto px-0">
-      {/* Page Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-        <Headings 
-          subTitle="About Me" 
-          subTitleClassName="text-[#ffca9a]" 
-          title="Passion for Design," 
-          innerTitle="Obsession for Code" 
-        />
-        <p className="text-white/60 text-sm sm:text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
-          Welcome to ByMohammadTahir — I am a dedicated Frontend Developer & Web Designer with over 3 years of hands-on experience building beautiful, accessible, and responsive digital products.
-        </p>
-      </div>
-
-      {/* Main Bio Card with Image */}
-      <div className="grid lg:grid-cols-12 gap-6 items-stretch mb-12 sm:mb-16">
-        <div className="lg:col-span-5 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center">
-          <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl mb-6 relative">
-            <Image 
-              src="/user-img.png" 
-              width={200} 
-              height={200} 
-              alt="ByMohammadTahir" 
-              className="w-full h-full object-cover"
-              priority
+    <main className="pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24">
+      <div className="container mx-auto">
+        {/* Header */}
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10 border-b border-border mb-12 sm:mb-16">
+          <div className="lg:col-span-8">
+            <Headings
+              index="01"
+              as="h1"
+              subTitle="About · Index"
+              title="Passion for design,"
+              innerTitle="obsession for code."
             />
           </div>
-          <h3 className="text-2xl font-bold text-white mb-1">ByMohammadTahir</h3>
-          <p className="text-[#ffca9a] text-sm font-medium mb-4">Frontend Developer & UI/UX Specialist</p>
-          
-          <div className="w-full pt-4 border-t border-white/5 space-y-2 text-xs sm:text-sm text-left">
-            <div className="flex items-center justify-between text-white/70 py-1">
-              <span>Location:</span>
-              <span className="text-white font-medium">India (Remote Worldwide)</span>
-            </div>
-            <div className="flex items-center justify-between text-white/70 py-1">
-              <span>Phone:</span>
-              <a href="tel:+916355744550" className="text-white font-medium hover:text-[#ffca9a] transition-colors">+91 6355744550</a>
-            </div>
-            <div className="flex items-center justify-between text-white/70 py-1">
-              <span>Email:</span>
-              <a href="mailto:kalaiwalatahir@gmail.com" className="text-white font-medium hover:text-[#ffca9a] transition-colors break-all">kalaiwalatahir@gmail.com</a>
-            </div>
-            <div className="flex items-center justify-between text-white/70 py-1">
-              <span>LinkedIn:</span>
-              <a href="https://www.linkedin.com/in/mo-tahir-kalaiwala-0519ab1b5/" target="_blank" rel="noopener noreferrer" className="text-white font-medium hover:text-[#60a5fa] transition-colors inline-flex items-center gap-1.5">
-                <LinkedInIcon size={14} className="text-[#0A66C2]" />
-                <span>Connect on LinkedIn</span>
-              </a>
-            </div>
-            <div className="flex items-center justify-between text-white/70 py-1">
-              <span>Availability:</span>
-              <span className="text-[#00ff88] font-medium flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse"></span>
-                Open for Projects
-              </span>
-            </div>
+          <div className="lg:col-span-4">
+            <p className="text-sm sm:text-base text-ink-2 leading-relaxed">
+              Dedicated Frontend Developer &amp; Web Designer with over 3 years of hands-on experience building responsive digital products.
+            </p>
           </div>
         </div>
 
-        <div className="lg:col-span-7 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col justify-between">
-          <div>
-            <span className="uppercase text-xs font-semibold tracking-wider text-[#7e43fb] bg-[#111] px-3 py-1 rounded-md inline-block mb-4">
-              My Story
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-4">
-              Bridging the gap between creative visual design and reliable engineering.
-            </h2>
-            <div className="space-y-4 text-white/70 text-sm sm:text-base leading-relaxed">
-              <p>
-                My journey began with a curiosity for how visually stunning websites are engineered behind the scenes. Over the past 3+ years, I have honed the craft of translating ambitious designs from Figma and Adobe XD into lightning-fast, production-ready code.
-              </p>
-              <p>
-                I thrive at the intersection of aesthetic design and technical execution. Whether building a modern SaaS application with Next.js and Tailwind CSS, creating micro-interactions with Framer Motion, or refining responsive behaviors for mobile devices, my goal is always to deliver an effortless user experience.
-              </p>
-              <p>
-                When working with me, clients get more than just code — they get a partner who cares about conversion rates, accessibility, performance benchmarks, and long-term maintainability.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-white/5 flex flex-wrap gap-4 items-center">
-            <CallFreeBtn />
-            <Link 
-              href="/contact" 
-              className="bg-[#242424] hover:bg-white hover:text-black text-white text-sm sm:text-base font-medium py-3 px-6 rounded-full transition-all duration-300"
-            >
-              Get in Touch
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Stats Counter Row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16">
-        {stats.map((item, idx) => (
-          <div 
-            key={idx} 
-            className="shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl p-6 text-center"
-          >
-            <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-2 text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/70">
-              {item.value}
-            </div>
-            <div className="text-xs sm:text-sm text-white/50 font-medium">
-              {item.label}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Values & Principles */}
-      <div className="mb-12 sm:mb-16">
-        <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-          <Headings 
-            subTitle="My Standards" 
-            subTitleClassName="text-[#00ffff]" 
-            title="What drives" 
-            innerTitle="every project" 
-          />
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {values.map((v, i) => (
-            <div 
-              key={i} 
-              className="shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl p-6 flex flex-col justify-between hover:bg-[#202020] transition-colors"
-            >
-              <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-5">
-                {v.icon}
+        {/* Profile & Story Sheet (Editorial CV feel) */}
+        <section className="grid lg:grid-cols-12 gap-6 items-stretch mb-14 sm:mb-20">
+          <div className="lg:col-span-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-surface-muted border border-border/70 mb-5">
+                <Image
+                  src="/user-img.png"
+                  fill
+                  alt={SITE.brand}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover object-top"
+                />
               </div>
-              <div>
-                <h4 className="text-lg font-semibold text-white mb-2">{v.title}</h4>
-                <p className="text-xs sm:text-sm text-white/60 leading-relaxed">{v.description}</p>
-              </div>
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+                {SITE.brand}
+              </h2>
+              <p className="font-mono text-xs text-accent mt-1">
+                {SITE.role}
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Work Journey / Timeline */}
-      <div className="mb-12 sm:mb-16 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl p-6 sm:p-10 md:p-12">
-        <div className="max-w-2xl mb-8">
-          <span className="uppercase text-xs font-semibold tracking-wider text-[#ffca9a] bg-[#111] px-3 py-1 rounded-md inline-block mb-3">
-            Career Journey
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-semibold text-white">Experience & Background</h3>
-        </div>
-
-        <div className="space-y-8 relative before:absolute before:inset-0 before:left-3 before:w-0.5 before:bg-white/10">
-          {timeline.map((item, idx) => (
-            <div key={idx} className="relative pl-8 sm:pl-10">
-              <span className="absolute left-1.5 top-1.5 w-3.5 h-3.5 rounded-full bg-[#ffca9a] ring-4 ring-[#1b1b1b]"></span>
-              <div className="flex flex-wrap items-center gap-2 mb-1">
-                <span className="text-xs font-bold text-[#ffca9a] uppercase tracking-wider bg-white/5 px-2.5 py-0.5 rounded">
-                  {item.year}
+            <div className="border-t border-border pt-4 space-y-2.5 text-xs sm:text-sm">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[11px] uppercase text-ink-muted">Location</span>
+                <span className="text-foreground font-medium text-right">India (Remote)</span>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[11px] uppercase text-ink-muted">Phone</span>
+                <a href={SITE.phoneHref} className="text-foreground font-medium hover:text-accent transition-colors">
+                  {SITE.phone}
+                </a>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[11px] uppercase text-ink-muted">Email</span>
+                <a
+                  href={SITE.emailHref}
+                  className="text-foreground font-medium hover:text-accent transition-colors truncate"
+                >
+                  {SITE.email}
+                </a>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[11px] uppercase text-ink-muted">LinkedIn</span>
+                <a
+                  href={SITE.linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-foreground font-medium hover:text-accent transition-colors"
+                >
+                  <LinkedInIcon size={14} />
+                  <span>Connect</span>
+                </a>
+              </div>
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <span className="font-mono text-[11px] uppercase text-ink-muted">Status</span>
+                <span className="inline-flex items-center gap-1.5 text-status font-medium">
+                  <span className="w-2 h-2 rounded-full bg-status" />
+                  Open for Projects
                 </span>
-                <span className="text-sm font-semibold text-white">{item.company}</span>
               </div>
-              <h4 className="text-lg font-medium text-white mb-2">{item.role}</h4>
-              <p className="text-xs sm:text-sm text-white/60 leading-relaxed max-w-3xl">
-                {item.description}
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 rounded-2xl border border-border bg-surface p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent block mb-4">
+                My Story
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] leading-[1.15] text-foreground mb-6">
+                Bridging the gap between{" "}
+                <span className="font-serif italic font-normal text-ink-2">
+                  creative visual design
+                </span>{" "}
+                and reliable engineering.
+              </h2>
+              <div className="space-y-4 text-sm sm:text-base text-ink-2 leading-relaxed max-w-2xl">
+                <p>
+                  My journey began with a curiosity for how visually stunning websites are engineered behind the scenes. Over the past 3+ years, I have honed the craft of translating ambitious designs from Figma and Adobe XD into lightning-fast, production-ready code.
+                </p>
+                <p>
+                  I thrive at the intersection of aesthetic design and technical execution. Whether building a modern SaaS application with Next.js and Tailwind CSS, creating micro-interactions with Framer Motion, or refining responsive behaviors for mobile devices, my goal is always to deliver an effortless user experience.
+                </p>
+                <p>
+                  When working with me, clients get more than just code — they get a partner who cares about conversion rates, accessibility, performance benchmarks, and long-term maintainability.
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-6 border-t border-border flex flex-wrap items-center gap-3">
+              <CallFreeBtn />
+              <Link
+                href="/contact"
+                className="px-6 py-3 rounded-full border border-border-strong bg-background text-foreground text-sm sm:text-[15px] font-medium hover:border-foreground transition-colors"
+              >
+                Get in Touch
+              </Link>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-ink-2 hover:text-foreground px-3 py-2"
+              >
+                <span>View work</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Ruled Scorecard */}
+        <section className="grid grid-cols-2 lg:grid-cols-4 border-y border-border mb-14 sm:mb-20">
+          {STATS.map((item, idx) => (
+            <div
+              key={item.label}
+              className={`py-6 sm:py-8 px-4 sm:px-6 ${
+                idx < 2 ? "border-b border-border lg:border-b-0" : ""
+              } ${
+                idx % 2 === 1 ? "border-l border-border" : ""
+              } ${
+                idx > 0 ? "lg:border-l lg:border-border" : ""
+              }`}
+            >
+              <p className="font-serif text-4xl sm:text-5xl text-foreground leading-none">
+                {item.value}
+              </p>
+              <p className="mt-2.5 text-sm font-medium text-foreground">{item.label}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted mt-0.5">
+                {item.note}
               </p>
             </div>
           ))}
-        </div>
-      </div>
+        </section>
 
-      {/* Contact CTA Strip */}
-      <div className="shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-gradient-to-r from-[#1b1b1b] via-[#222] to-[#1b1b1b] rounded-2xl p-6 sm:p-10 text-center">
-        <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-3">Want to collaborate on your next project?</h3>
-        <p className="text-white/60 text-sm sm:text-base max-w-lg mx-auto mb-6">
-          Reach out directly to discuss your requirements, get a quote, or schedule a free 15-minute consultation.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <CallFreeBtn />
-          <a 
-            href="mailto:kalaiwalatahir@gmail.com" 
-            className="bg-[#242424] hover:bg-white hover:text-black text-white text-sm sm:text-base font-medium py-3 px-6 rounded-full transition-all duration-300"
-          >
-            Email: kalaiwalatahir@gmail.com
-          </a>
-          <a 
-            href="https://www.linkedin.com/in/mo-tahir-kalaiwala-0519ab1b5/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="bg-[#242424] hover:bg-[#0A66C2] text-white text-sm sm:text-base font-medium py-3 px-6 rounded-full transition-all duration-300 inline-flex items-center gap-2"
-          >
-            <LinkedInIcon size={18} />
-            <span>LinkedIn</span>
-          </a>
-        </div>
+        {/* Career Timeline (CV Sheet Style) */}
+        <section className="mb-14 sm:mb-20">
+          <div className="mb-8 sm:mb-10">
+            <Headings
+              index="02"
+              subTitle="Experience"
+              title="Career"
+              innerTitle="journey."
+            />
+          </div>
+          <div className="border-t border-border divide-y divide-border">
+            {TIMELINE.map((item) => (
+              <div
+                key={item.year}
+                className="py-7 sm:py-9 grid md:grid-cols-12 gap-3 sm:gap-6 items-start"
+              >
+                <div className="md:col-span-3">
+                  <span className="font-mono text-xs sm:text-sm text-accent font-medium">
+                    {item.year}
+                  </span>
+                  <p className="text-sm font-medium text-ink-muted mt-1">{item.company}</p>
+                </div>
+                <div className="md:col-span-4">
+                  <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-foreground">
+                    {item.role}
+                  </h3>
+                </div>
+                <p className="md:col-span-5 text-sm sm:text-[15px] text-ink-2 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Values & Principles */}
+        <section className="mb-14 sm:mb-20">
+          <div className="mb-8 sm:mb-10">
+            <Headings
+              index="03"
+              subTitle="Standards"
+              title="What drives"
+              innerTitle="every project."
+            />
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {VALUES.map((v) => (
+              <div
+                key={v.num}
+                className="rounded-2xl border border-border bg-surface p-6 flex flex-col justify-between gap-6"
+              >
+                <span className="font-mono text-xs text-accent font-medium">{v.num}</span>
+                <div>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">{v.title}</h3>
+                  <p className="text-sm text-ink-2 leading-relaxed">{v.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="rounded-2xl border border-border bg-surface p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted mb-2">
+              Collaborate
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-foreground">
+              Want to work on your{" "}
+              <span className="font-serif italic font-normal text-accent">
+                next project?
+              </span>
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <CallFreeBtn />
+            <a
+              href={SITE.emailHref}
+              className="px-5 py-3 rounded-full border border-border-strong bg-background text-foreground text-sm font-medium hover:border-foreground transition-colors"
+            >
+              Email me
+            </a>
+            <a
+              href={SITE.linkedinHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 rounded-full border border-border-strong bg-background text-foreground text-sm font-medium hover:border-foreground transition-colors inline-flex items-center gap-2"
+            >
+              <LinkedInIcon size={16} />
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }

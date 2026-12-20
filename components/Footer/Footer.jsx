@@ -1,138 +1,190 @@
 'use client';
-import Image from "next/image";
 import Link from "next/link";
-import React from 'react'
-import CallFreeBtn from "../CommenElements/CallFreeBtn";
+import { ArrowUp, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { SITE } from "@/data/portfolio";
+import { useTheme } from "../ThemeProvider";
+import LiveClock from "../LiveClock";
 import LinkedInIcon from "../CommenElements/LinkedInIcon";
 
 const Footer = () => {
+  const { theme, toggleTheme } = useTheme();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="mt-12 mb-8 container mx-auto px-0">
-        <div className="flex flex-col md:flex-row gap-6 lg:gap-8 items-stretch">
-            {/* Profile & Info Card */}
-            <div className="w-full md:w-5/12 lg:w-[380px] flex-shrink-0 flex flex-col justify-between">
-                <div className="pt-20 sm:pt-24 px-6 sm:px-8 pb-8 relative shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] text-center rounded-2xl flex-grow flex flex-col justify-between">
-                    {/* Centered Avatar */}
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 overflow-hidden absolute -top-14 sm:-top-16 left-1/2 -translate-x-1/2 rounded-full border-4 border-[#111] bg-white shadow-xl">
-                        <Image 
-                            src="/user-img.png" 
-                            width={128} 
-                            height={128} 
-                            alt="ByMohammadTahir" 
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
+    <footer className="bg-footer-bg text-[#f5f2eb] mt-10 sm:mt-16 pt-16 sm:pt-24 pb-8 border-t border-white/10 overflow-hidden">
+      <div className="container mx-auto">
+        {/* Top CTA Row (Ozeer-inspired bold dark invitation) */}
+        <div className="grid lg:grid-cols-12 gap-8 items-end pb-12 sm:pb-16 border-b border-footer-line">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/55 mb-4 inline-flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-status" />
+              Open for new projects
+            </p>
+            <h2 className="text-[clamp(2.5rem,7vw,5.75rem)] font-semibold tracking-[-0.045em] leading-[0.95] text-white">
+              Let&apos;s{" "}
+              <span className="font-serif italic font-normal text-[#ff8452]">
+                build
+              </span>{" "}
+              together.
+            </h2>
+          </div>
 
-                    <div>
-                        <h3 className="text-2xl lg:text-3xl font-semibold text-white mb-2">ByMohammadTahir</h3>
-                        <p className="text-xs uppercase tracking-wider text-[#ffca9a] font-medium mb-3">Frontend Developer & Web Designer</p>
-                        <p className="text-sm lg:text-base text-white/70 leading-relaxed max-w-xs mx-auto">
-                            I transform designs into pixel-perfect, responsive, and high-performance digital experiences.
-                        </p>
-                    </div>
-
-                    {/* Direct Contact Links */}
-                    <div className="mt-6 pt-5 border-t border-white/10 flex flex-col gap-2.5 text-left text-xs sm:text-sm">
-                        <a 
-                            href="tel:+916355744550" 
-                            className="flex items-center gap-2.5 text-white/80 hover:text-[#ffca9a] transition-colors p-2 rounded-lg bg-white/5 hover:bg-white/10"
-                        >
-                            <span className="w-7 h-7 rounded-full bg-[#ffca9a]/20 flex items-center justify-center text-[#ffca9a] flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                                </svg>
-                            </span>
-                            <span className="font-medium">+91 6355744550</span>
-                        </a>
-                        <a 
-                            href="mailto:kalaiwalatahir@gmail.com" 
-                            className="flex items-center gap-2.5 text-white/80 hover:text-[#ffca9a] transition-colors p-2 rounded-lg bg-white/5 hover:bg-white/10 break-all"
-                        >
-                            <span className="w-7 h-7 rounded-full bg-[#7e43fb]/20 flex items-center justify-center text-[#7e43fb] flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <rect width="20" height="16" x="2" y="4" rx="2"/>
-                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                                </svg>
-                            </span>
-                            <span className="font-medium">kalaiwalatahir@gmail.com</span>
-                        </a>
-                    </div>
-                </div>
-
-                {/* Quick Social Badges */}
-                <div className="mt-4">
-                    <ul className="flex items-center justify-center gap-3">
-                        <li>
-                            <Link href="/contact" title="Direct Email" className="flex items-center justify-center w-12 h-12 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] hover:bg-[#252525] rounded-xl text-white/70 hover:text-white transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <rect width="20" height="16" x="2" y="4" rx="2"/>
-                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                                </svg>
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="tel:+916355744550" title="Phone Call" className="flex items-center justify-center w-12 h-12 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] hover:bg-[#252525] rounded-xl text-white/70 hover:text-white transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                                </svg>
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="https://wa.me/916355744550" target="_blank" rel="noopener noreferrer" title="WhatsApp Chat" className="flex items-center justify-center w-12 h-12 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] hover:bg-[#252525] rounded-xl text-white/70 hover:text-[#00ff88] transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
-                                </svg>
-                            </Link>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/mo-tahir-kalaiwala-0519ab1b5/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn Profile" className="flex items-center justify-center w-12 h-12 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] hover:bg-[#252525] rounded-xl text-white/70 hover:text-[#0A66C2] transition-colors">
-                                <LinkedInIcon size={20} />
-                            </a>
-                        </li>
-                        <li>
-                            <Link href="/projects" title="View Projects" className="flex items-center justify-center w-12 h-12 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] hover:bg-[#252525] rounded-xl text-white/70 hover:text-[#ffca9a] transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <rect width="18" height="18" x="3" y="3" rx="2"/>
-                                    <path d="m9 9 6 6m0-6-6 6"/>
-                                </svg>
-                            </Link>
-                        </li>
-                    </ul>
-                </div>
+          <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-4">
+            <p className="text-sm text-white/65 lg:text-right max-w-xs leading-relaxed">
+              Got a project in mind? Call directly or send a quick brief — I respond within 24 hours.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={SITE.phoneHref}
+                className="bg-[#f5f2eb] text-[#111110] hover:bg-[#ff8452] hover:text-white transition-colors px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
+              >
+                <span>Book a Free Call</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/contact"
+                className="border border-white/20 text-white hover:border-white/50 transition-colors px-5 py-3 rounded-full text-sm font-medium whitespace-nowrap"
+              >
+                Send Message
+              </Link>
             </div>
-
-            {/* CTA Box */}
-            <div className="w-full md:w-7/12 flex-1 flex flex-col justify-between shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] bg-[#1b1b1b] rounded-2xl p-6 sm:p-10 md:p-12 lg:p-16 text-center">
-                <div className="my-auto">
-                    <span className="uppercase text-xs sm:text-sm font-semibold tracking-wider text-[#ffca9a] bg-[#111] px-3.5 py-1 rounded-full inline-block mb-4">
-                        Let's Collaborate
-                    </span>
-                    <h2 className="text-white text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-semibold tracking-tight">
-                        Got a project in mind?
-                        <span className="block text-white/40 mt-2 font-normal">Let’s talk and build it.</span>
-                    </h2>
-                    <p className="text-white/60 text-sm sm:text-base max-w-md mx-auto mt-4 mb-6">
-                        Ready to elevate your digital presence? Reach out now to discuss your ideas, timelines, and solutions.
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-4">
-                        <CallFreeBtn />
-                        <Link 
-                            href="/contact" 
-                            className="bg-[#242424] hover:bg-white hover:text-black text-white text-sm sm:text-base md:text-lg font-medium py-3 px-6 rounded-full transition-all duration-300"
-                        >
-                            Send Message
-                        </Link>
-                    </div>
-                </div>
-
-                <div className="pt-8 mt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-white/40 gap-2">
-                    <p>© {new Date().getFullYear()} ByMohammadTahir. All rights reserved.</p>
-                    <p>Designed & Built with Next.js & Tailwind CSS</p>
-                </div>
-            </div>
+          </div>
         </div>
-    </footer>
-  )
-}
 
-export default Footer
+        {/* Actionist-inspired Bento Navigation Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-10 sm:my-14">
+          <Link
+            href="/projects"
+            className="group col-span-2 rounded-2xl bg-footer-surface border border-footer-line hover:border-white/30 p-6 sm:p-7 min-h-[150px] sm:min-h-[180px] flex flex-col justify-between transition-colors"
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/50">
+                Portfolio
+              </span>
+              <ArrowUpRight className="w-5 h-5 text-white/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ff8452]" />
+            </div>
+            <span className="text-2xl sm:text-4xl font-semibold tracking-tight text-white">
+              Selected Work
+            </span>
+          </Link>
+
+          <Link
+            href="/about"
+            className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-white/30 p-5 sm:p-6 min-h-[130px] sm:min-h-[180px] flex flex-col justify-between transition-colors"
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/50">
+                Profile
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-white/60 group-hover:text-[#ff8452] transition-colors" />
+            </div>
+            <span className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+              About
+            </span>
+          </Link>
+
+          <div className="grid grid-rows-2 gap-3 sm:gap-4">
+            <a
+              href={SITE.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-status/60 px-5 py-4 flex items-center justify-between transition-colors"
+            >
+              <span className="text-sm sm:text-base font-medium text-white">WhatsApp</span>
+              <ArrowUpRight className="w-4 h-4 text-white/60 group-hover:text-status transition-colors" />
+            </a>
+            <a
+              href={SITE.linkedinHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-[#0A66C2] px-5 py-4 flex items-center justify-between transition-colors"
+            >
+              <span className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-white">
+                <LinkedInIcon size={15} className="text-white/80" />
+                LinkedIn
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-white/60 group-hover:text-[#60a5fa] transition-colors" />
+            </a>
+          </div>
+        </div>
+
+        {/* Direct Contact & Meta Strip */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 py-8 border-t border-footer-line text-sm">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/45 mb-2">
+              Phone
+            </p>
+            <a href={SITE.phoneHref} className="text-white/85 hover:text-[#ff8452] transition-colors">
+              {SITE.phone}
+            </a>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/45 mb-2">
+              Email
+            </p>
+            <a
+              href={SITE.emailHref}
+              className="text-white/85 hover:text-[#ff8452] transition-colors break-all"
+            >
+              {SITE.email}
+            </a>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/45 mb-2">
+              Local Time
+            </p>
+            <p className="text-white/85">
+              India · <LiveClock className="text-white/70" />
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/45 mb-2">
+              Pages
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-white/75">
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <Link href="/skills" className="hover:text-white transition-colors">Skills</Link>
+              <Link href="/projects" className="hover:text-white transition-colors">Work</Link>
+              <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Giant Brand Wordmark */}
+        <div className="pt-4 pb-6 border-t border-footer-line select-none overflow-hidden" aria-hidden="true">
+          <p className="text-[clamp(1.65rem,9.6vw,8.4rem)] font-semibold tracking-[-0.05em] leading-[0.9] text-white/[0.08] whitespace-nowrap text-center">
+            {SITE.brand}
+          </p>
+        </div>
+
+        {/* Bottom Copyright + Theme Toggle + Back to Top */}
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-white/50">
+          <p>© {new Date().getFullYear()} {SITE.brand}. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+            >
+              {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

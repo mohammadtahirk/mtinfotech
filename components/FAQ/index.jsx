@@ -1,31 +1,46 @@
 'use client';
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Headings from "../Headings";
 import Accordian from "./Accordian";
+import { FAQS } from "@/data/portfolio";
 
 export default function FAQ() {
-    return (
-        <div className="pb-16 sm:pb-24 lg:pb-32 container mx-auto px-0">
-            <div className="flex flex-col gap-3 justify-center text-center">
-                <Headings subTitleClassName={"text-[#7e43fb]"} subTitle={"FAQ"} title={"Frequently asked"} innerTitle={"questions"} />
-            </div>
-            <div className="flex flex-col gap-4 mt-10 sm:mt-14 max-w-3xl mx-auto">
-                <Accordian 
-                    title={'What technologies does ByMohammadTahir specialize in?'} 
-                    answer={'I specialize in frontend technologies including React.js, Next.js (App & Pages Router), JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS, Bootstrap, Framer Motion, and GSAP. I also have deep experience converting Figma & Adobe XD designs into responsive, clean code.'} 
-                />
-                <Accordian 
-                    title={'Are your websites fully responsive across mobile, tablet, and desktop?'} 
-                    answer={'Yes, 100%! Every interface is built with a mobile-first philosophy, meticulously tested across all viewports (from small 320px mobile screens to large 4K monitors) to guarantee seamless layout, readability, and interaction.'} 
-                />
-                <Accordian 
-                    title={'What is the typical timeline for a web project?'} 
-                    answer={'A standard landing page or portfolio takes 3-7 days, while full multi-page web applications and SaaS platforms typically take 2-4 weeks depending on requirements and custom features.'} 
-                />
-                <Accordian 
-                    title={'How can I reach out or book a consultation?'} 
-                    answer={'You can directly call or message me at +91 6355744550, send an email to kalaiwalatahir@gmail.com, or use the Contact form on this site. I respond within 24 hours.'} 
-                />
-            </div>
+  return (
+    <section id="faq" className="py-16 sm:py-24 lg:py-28 border-t border-border">
+      <div className="container mx-auto">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <Headings
+              index="06"
+              subTitle="FAQ"
+              title="Good questions,"
+              innerTitle="clear answers."
+            />
+            <p className="mt-5 text-sm sm:text-base text-ink-2 leading-relaxed max-w-sm">
+              Still unsure about scope, timelines, or tech stack? Send a quick note and I&apos;ll reply within 24 hours.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] px-5 py-2.5 rounded-full border border-border-strong bg-surface text-foreground hover:bg-foreground hover:text-background transition-colors"
+            >
+              <span>Ask a question</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="lg:col-span-7 border-t border-border">
+            {FAQS.map((item, idx) => (
+              <Accordian
+                key={item.title}
+                index={String(idx + 1).padStart(2, "0")}
+                title={item.title}
+                answer={item.answer}
+              />
+            ))}
+          </div>
         </div>
-    )
+      </div>
+    </section>
+  );
 }

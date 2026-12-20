@@ -1,96 +1,225 @@
 'use client';
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Menu, X, Moon, Sun, MessageCircle } from "lucide-react";
+import { NAV_LINKS, PROJECTS, SITE } from "@/data/portfolio";
+import { useTheme } from "../ThemeProvider";
+import LiveClock from "../LiveClock";
 
 export default function Header({ id }) {
-    const navLinks = [
-        { name: "Home", link: "/" },
-        { name: "About me", link: "/about" },
-        { name: "skills", link: "/skills" },
-        { name: "Projects", link: "/projects" },
-        { name: "Contact Me", link: "/contact" },
-    ];
-    const [optionalLink, setoptionalLink] = useState(false);
-    const ulref = useRef(null);
+  const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-    const openMenu = () => {
-        if (!optionalLink) {
-            document.body.classList.add('overflow-hidden');
-            setoptionalLink(true);
-        } else {
-            document.body.classList.remove('overflow-hidden');
-            setoptionalLink(false);
-        }
-    };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const closeMenu = () => {
-        setoptionalLink(false);
-        document.body.classList.remove('overflow-hidden');
-    };
+  useEffect(() => {
+    document.body.classList.toggle("overflow-hidden", menuOpen);
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [menuOpen]);
 
-    useEffect(() => {
-        const handleOutsideClick = (event) => {
-            if (ulref.current && !ulref.current.contains(event.target) && optionalLink) {
-                closeMenu();
-            }
-        };
-        document.addEventListener("click", handleOutsideClick);
-        return () => {
-            document.removeEventListener("click", handleOutsideClick);
-        };
-    }, [optionalLink]);
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
-    return (
-        <header id={id} className="site-header relative lg:sticky w-full lg:top-10 z-20 lg:z-50 transition-all duration-300 ease-linear">
-            <div className="container mx-auto w-full py-3 lg:py-5 px-6 sm:px-8 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] bg-[#000000]/5 backdrop-blur-lg rounded-xl">
-                <nav className="flex items-center justify-between">
-                    {/* Logo */}
-                    <Link href={'/'} className="text-xl font-bold text-white tracking-tight">
-                        ByMohammadTahir
-                    </Link>
+  const isActive = (href) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
-                    {/* Menu Items */}
-                    <ul 
-                        ref={ulref} 
-                        className={cn(
-                            "flex flex-col lg:items-center lg:flex-row fixed lg:relative top-0 lg:top-auto lg:left-auto lg:bg-transparent bg-[#1b1b1b] lg:space-x-4 ml-auto w-80 z-50 h-screen lg:h-auto lg:w-auto p-8 lg:p-0 shadow-[inset_0_1px_0_1px_rgba(255,255,255,0.06)] lg:shadow-none xl:rounded-xl rounded-tr-xl rounded-br-xl transition-all duration-300 ease-in-out gap-4 lg:gap-0", 
-                            optionalLink ? "left-0 opacity-100" : "-left-full opacity-0 lg:opacity-100"
-                        )}
+  return (
+    <header
+      id={id}
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled ? "py-2.5 sm:py-3" : "py-4 sm:py-5"
+      }`}
+    >
+      <div className="container mx-auto">
+        <div className="grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3">
+          {/* Left: Floating Pill Navigation (Desktop) */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-1 pill-glass rounded-full p-1.5 w-fit shadow-sm"
+          >
+            {NAV_LINKS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap ${
+                    active
+                      ? "bg-foreground text-background"
+                      : "text-ink-2 hover:text-foreground hover:bg-surface-muted/70"
+                  }`}
+                >
+                  <span>{item.name}</span>
+                  {item.href === "/projects" && (
+                    <span
+                      className={`font-mono text-[10px] ${
+                        active ? "opacity-75" : "text-ink-muted"
+                      }`}
                     >
-                        {navLinks.map((item) => (
-                            <li key={item.name}>
-                                <Link 
-                                    href={item.link} 
-                                    onClick={closeMenu}
-                                    className="text-white block hover:opacity-50 transition-all duration-300 capitalize text-base font-normal"
-                                >
-                                    {item.name}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                      [{String(PROJECTS.length).padStart(2, "0")}]
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
 
-                    {/* Mobile Toggle Button */}
-                    <div className="lg:hidden" onClick={(e) => { e.stopPropagation(); openMenu(); }}>
-                        <button 
-                            type="button"
-                            aria-label="Toggle navigation menu"
-                            className="bg-[#242424] text-white p-3 rounded-full cursor-pointer transition-all duration-300 ease-in-out hover:bg-[#333]"
-                        >
-                            {optionalLink ? (
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-                                </svg>
-                            ) : (
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
-                                </svg>
-                            )}
-                        </button>
-                    </div>
-                </nav>
+          {/* Brand Wordmark (Left on mobile, Center on desktop) */}
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 w-fit lg:justify-self-center group"
+            aria-label={`${SITE.brand} Home`}
+          >
+            <span className="w-8 h-8 rounded-lg bg-foreground text-background font-mono text-xs font-medium inline-flex items-center justify-center tracking-tight flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+              {SITE.shortMark}
+            </span>
+            <span className="font-semibold text-[13px] sm:text-[15px] tracking-tight text-foreground whitespace-nowrap">
+              {SITE.brand}
+            </span>
+          </Link>
+
+          {/* Right: Tools (WhatsApp + Theme Toggle + Keycap CTA) */}
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="pill-glass w-9 h-9 rounded-full inline-flex items-center justify-center text-ink-2 hover:text-foreground transition-colors cursor-pointer flex-shrink-0"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            <a
+              href={SITE.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              title="Chat on WhatsApp"
+              className="hidden sm:inline-flex pill-glass w-9 h-9 rounded-full items-center justify-center text-ink-2 hover:text-status transition-colors flex-shrink-0"
+            >
+              <MessageCircle className="w-4 h-4" />
+            </a>
+
+            <Link
+              href={SITE.phoneHref}
+              className="hidden sm:inline-flex keycap-btn items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium whitespace-nowrap"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-status" aria-hidden="true" />
+              <span>Book a call</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              className="lg:hidden pill-glass w-9 h-9 rounded-full inline-flex items-center justify-center text-foreground cursor-pointer flex-shrink-0"
+            >
+              {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Full-Height Drawer */}
+      <div
+        className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-300 ${
+          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <div
+          className="absolute inset-0 bg-black/45 backdrop-blur-sm"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+        <div
+          className={`absolute top-0 right-0 h-full w-[min(86vw,340px)] bg-background border-l border-border p-6 flex flex-col justify-between transition-transform duration-300 ease-out ${
+            menuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div>
+            <div className="flex items-center justify-between pb-5 border-b border-border">
+              <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                Navigation
+              </span>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+                className="w-8 h-8 rounded-full border border-border inline-flex items-center justify-center text-foreground"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-        </header>
-    );
+
+            <ul className="mt-6 flex flex-col divide-y divide-border">
+              <li>
+                <Link
+                  href="/"
+                  className={`py-4 flex items-center justify-between text-2xl font-medium tracking-tight ${
+                    isActive("/") ? "text-accent" : "text-foreground"
+                  }`}
+                >
+                  <span>Home</span>
+                  <span className="font-mono text-xs text-ink-muted">00</span>
+                </Link>
+              </li>
+              {NAV_LINKS.map((item, idx) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`py-4 flex items-center justify-between text-2xl font-medium tracking-tight ${
+                      isActive(item.href) ? "text-accent" : "text-foreground"
+                    }`}
+                  >
+                    <span>{item.name}</span>
+                    <span className="font-mono text-xs text-ink-muted">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pt-6 border-t border-border space-y-4">
+            <div className="flex items-center justify-between text-xs text-ink-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-status" />
+                {SITE.availability}
+              </span>
+              <LiveClock />
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Link
+                href={SITE.phoneHref}
+                className="keycap-btn text-center py-2.5 px-3 rounded-full text-xs font-medium"
+              >
+                Book a call
+              </Link>
+              <a
+                href={SITE.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-border bg-surface text-foreground text-center py-2.5 px-3 rounded-full text-xs font-medium hover:border-border-strong transition-colors"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
 }

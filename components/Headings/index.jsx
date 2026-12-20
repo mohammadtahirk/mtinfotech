@@ -1,12 +1,50 @@
 'use client';
-
 import { cn } from "@/lib/utils";
 
-export default function Headings({title, subTitle, titleClassName, subTitleClassName, innerTitle}) {
+export default function Headings({
+  index,
+  title,
+  subTitle,
+  titleClassName,
+  subTitleClassName,
+  innerTitle,
+  align = "left",
+  as = "h2",
+}) {
+  const Tag = as;
+  const centered = align === "center";
+
   return (
-    <div className="text-center">
-        <span className={cn("text-sm inline-block max-w-3xl mx-auto font-semibold px-3 py-1 rounded-md bg-[#111] shadow-[inset_0_1px_rgba(255,255,255,0.06)]", subTitleClassName)}>{subTitle}</span>
-        {title && <h3 className={cn("mt-3 text-white text-2xl lg:text-4xl xl:text-5xl 2xl:text-[64px] !leading-tight text-center font-medium tracking-tight", titleClassName)}>{title} <span className="text-white/40 inline-block">{innerTitle}</span></h3>}
+    <div className={cn("w-full", centered ? "text-center" : "text-left")}>
+      <div
+        className={cn(
+          "inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted",
+          subTitleClassName
+        )}
+      >
+        {index && (
+          <>
+            <span className="text-accent font-medium">{index}</span>
+            <span className="w-5 h-px bg-border-strong inline-block" aria-hidden="true" />
+          </>
+        )}
+        <span>{subTitle}</span>
+      </div>
+      {title && (
+        <Tag
+          className={cn(
+            "mt-3 text-foreground text-3xl sm:text-4xl lg:text-[46px] xl:text-[54px] font-semibold tracking-[-0.035em] leading-[1.03]",
+            titleClassName
+          )}
+        >
+          {title}{" "}
+          {innerTitle && (
+            <span className="font-serif italic font-normal text-ink-2 tracking-[-0.01em]">
+              {innerTitle}
+            </span>
+          )}
+        </Tag>
+      )}
     </div>
   );
 }

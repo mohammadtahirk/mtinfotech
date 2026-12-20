@@ -1,15 +1,17 @@
-import Link from 'next/link'
-import React from 'react'
+import Link from 'next/link';
+import { PhoneCall } from 'lucide-react';
+import { SITE } from '@/data/portfolio';
 
-const CallFreeBtn = ({className = ''}) => {
+const CallFreeBtn = ({ className = '', label = 'Book a Free Call' }) => {
   return (
-    <Link 
-      href="tel:+916355744550" 
-      className={`bg-white text-sm sm:text-base md:text-lg font-medium text-black py-3 px-6 rounded-full text-center inline-block align-middle transition-all duration-300 hover:bg-[#ffca9a] hover:shadow-lg active:scale-95 ${className}`}
+    <Link
+      href={SITE.phoneHref}
+      className={`keycap-btn inline-flex items-center justify-center gap-2 text-sm sm:text-[15px] font-medium py-3 px-6 rounded-full text-center whitespace-nowrap ${className}`}
     >
-      Book a Free Call
+      <PhoneCall className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+      <span>{label}</span>
     </Link>
-  )
-}
+  );
+};
 
-export default CallFreeBtn
+export default CallFreeBtn;
