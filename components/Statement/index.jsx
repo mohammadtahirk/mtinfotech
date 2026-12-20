@@ -16,7 +16,7 @@ export default function Statement() {
               Philosophy
             </span>
           </FadeUp>
-          <p className="font-display text-2xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-medium tracking-[-0.04em] leading-[1.08] text-foreground">
+          <p className="font-display text-2xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-medium tracking-[-0.04em] leading-[1.16] text-foreground">
             <SplitReveal delay={0.04}>
               Great websites don&apos;t need louder effects.
             </SplitReveal>

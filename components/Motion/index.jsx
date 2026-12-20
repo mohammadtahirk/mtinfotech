@@ -83,7 +83,7 @@ export function BlurText({
 export function SplitReveal({ children, delay = 0, className = "" }) {
   return (
     <motion.span
-      className={`block overflow-hidden ${className}`}
+      className={`block overflow-hidden pb-[0.16em] -mb-[0.16em] ${className}`}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: "some" }}
