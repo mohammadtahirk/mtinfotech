@@ -1,11 +1,15 @@
 export const SITE = {
   brand: "ByMohammadTahir",
   shortMark: "MT",
-  name: "Mohammad Tahir Kalaiwala",
-  role: "Frontend Developer & Web Designer",
-  location: "India",
+  name: "Mo. Tahir Kalaiwala",
+  role: "Front-End Developer",
+  tagline: "AI-assisted development · Interactive web experiences",
+  summary:
+    "Front-End Developer with 4 years of experience building responsive websites, e-commerce experiences and interactive interfaces. Skilled in translating Figma designs into maintainable, production-oriented websites using modern JavaScript and CMS platforms. Experienced in AI-assisted development, debugging and workflow automation.",
+  location: "Surat, Gujarat, India",
   timezoneLabel: "IST · India",
-  availability: "Available for work",
+  availability: "Open to remote, freelance & contract",
+  availabilityShort: "Available for work",
   phone: "+91 6355744550",
   phoneHref: "tel:+916355744550",
   email: "kalaiwalatahir@gmail.com",
@@ -13,6 +17,11 @@ export const SITE = {
   whatsappHref:
     "https://wa.me/916355744550?text=Hi%20ByMohammadTahir,%20I%20am%20interested%20in%20your%20web%20design%20and%20development%20services.",
   linkedinHref: "https://www.linkedin.com/in/mo-tahir-kalaiwala-0519ab1b5/",
+  githubHref: "https://github.com/albatrossthetahir",
+  githubHandle: "albatrossthetahir",
+  resumeHref: "/Mo-Tahir-Kalaiwala-Resume.pdf",
+  resumeFilename: "Mo-Tahir-Kalaiwala-Resume.pdf",
+  languages: ["Gujarati", "Hindi", "English"],
   fallbackOrigin: "https://bymohammadtahir.vercel.app",
 };
 
@@ -235,24 +244,24 @@ export const PROJECTS = [
 export const SERVICES = [
   {
     number: "01",
-    name: "User-Centered Design",
-    tag: "Research · UX · Flows",
+    name: "Responsive Web & E-Commerce",
+    tag: "WordPress · Webflow · Shopify",
     description:
-      "Deep user research, empathy mapping, and interface architecture to eliminate client pain points.",
+      "Building responsive websites, landing pages, and custom Shopify Liquid sections tailored for conversion and mobile-first speed.",
   },
   {
     number: "02",
-    name: "Visual & UI Design",
-    tag: "Figma · Systems · Identity",
+    name: "Figma to Production UI",
+    tag: "Figma · React · Next.js · Tailwind",
     description:
-      "From custom component libraries to cohesive brand systems, creating memorable visual identities.",
+      "Translating Figma designs into reusable, maintainable components with crisp typography, shadcn/ui, and smooth CSS/GSAP motion.",
   },
   {
     number: "03",
-    name: "Responsive Development",
-    tag: "React · Next.js · Tailwind",
+    name: "Interactive & AI-Assisted Builds",
+    tag: "JavaScript · GSAP · AI Workflows",
     description:
-      "Transforming design prototypes into blazing fast React & Next.js applications that perform on every screen.",
+      "Accelerating prototyping, debugging, cross-browser fixes, and interactive sliders with modern JS and reviewed AI coding workflows.",
   },
 ];
 
@@ -284,8 +293,8 @@ export const PROCESS_STEPS = [
 ];
 
 export const STATS = [
-  { value: "3+", label: "Years of experience", note: "Since 2020" },
-  { value: "25+", label: "Successful projects", note: "Web, UI/UX & SaaS" },
+  { value: "4+", label: "Years of experience", note: "Since 2020" },
+  { value: "25+", label: "Successful projects", note: "Web, CMS & e-commerce" },
   { value: "99%", label: "Client satisfaction", note: "Collaborative delivery" },
   { value: "100%", label: "Responsive guarantee", note: "320px to 4K verified" },
 ];
@@ -302,25 +311,47 @@ export const TESTIMONIAL = {
 
 export const TIMELINE = [
   {
-    year: "2023 – Present",
-    role: "Senior Frontend Engineer & Designer",
-    company: "Freelance & Independent Contractor",
+    year: "Present",
+    role: "Front-End Developer",
+    company: "Vividwebsolutions",
+    location: "Surat, India",
     description:
-      "Architecting high-converting Next.js applications, custom component libraries, and interactive design systems for clients worldwide.",
+      "Build responsive websites and landing pages using WordPress, Elementor, Webflow and Shopify; translate Figma designs into reusable components and custom Liquid/JS interactions.",
+    bullets: [
+      "Build responsive websites and landing pages using WordPress, Elementor, Webflow and Shopify; translate Figma designs into reusable components.",
+      "Develop custom JavaScript interactions, CSS animations, sliders and Shopify Liquid sections with mobile-first behavior.",
+      "Troubleshoot cross-browser issues, improve site performance and maintain existing client websites.",
+      "Use AI coding tools to accelerate prototyping, debugging and implementation while reviewing generated code.",
+    ],
   },
   {
-    year: "2021 – 2023",
-    role: "Frontend Developer",
-    company: "Digital Agencies & Tech Ventures",
+    year: "Jan – Jun 2022",
+    role: "Front-End Developer",
+    company: "Precision Metal",
+    location: "Surat, India",
     description:
-      "Built scalable web interfaces with React, Tailwind CSS, and headless CMS integrations. Mentored team members on responsive development.",
+      "Contributed to front-end development within the IT department, using HTML, CSS and JavaScript to build and maintain web interfaces.",
+    bullets: [
+      "Contributed to front-end development within the IT department, using HTML, CSS and JavaScript to build and maintain web interfaces.",
+    ],
+  },
+];
+
+export const EDUCATION = [
+  {
+    period: "Jul 2020 – Oct 2023",
+    degree: "Bachelor of Computer Applications (BCA)",
+    school: "Swarnim Startup & Innovation University",
   },
   {
-    year: "2020 – 2021",
-    role: "Junior Web Designer & UI Developer",
-    company: "Creative Studio",
-    description:
-      "Designed wireframes, converted client requirements into intuitive UI mockups, and coded cross-browser responsive layouts in HTML5/CSS3/JavaScript.",
+    period: "Jul 2020 – Apr 2022",
+    degree: "Master in Front-End Designer (training)",
+    school: "RNW Multimedia",
+  },
+  {
+    period: "Oct 2021",
+    degree: "SSC / HSC",
+    school: "Anglo Urdu High School",
   },
 ];
 
@@ -338,58 +369,71 @@ export const VALUES = [
   {
     num: "03",
     title: "Performance & SEO",
-    description: "Clean semantic markup, optimized asset delivery, zero bundle bloat, and top Core Web Vitals rankings.",
+    description: "Clean semantic markup, optimized asset delivery, zero bundle bloat, and strong cross-browser reliability.",
   },
   {
     num: "04",
-    title: "Clear Communication",
-    description: "Regular updates, prompt responses, and transparent collaboration from project kick-off to post-launch support.",
+    title: "AI-Assisted Velocity",
+    description: "Using modern AI coding workflows to speed up prototyping and debugging — always paired with careful code review.",
   },
 ];
 
 export const SKILL_CATEGORIES = [
   {
-    category: "Core Frontend Frameworks",
-    description: "Building fast, reactive, and scalable client-side and server-rendered web applications.",
+    category: "Frontend",
+    description: "Building fast, responsive, and maintainable web interfaces using modern JavaScript and React ecosystems.",
     skills: [
-      { name: "React.js", level: "Advanced", desc: "Hooks, Context, State Management, Custom Component Design", badge: "Primary" },
-      { name: "Next.js (App & Pages)", level: "Advanced", desc: "SSR, SSG, Server Components, API routes, Image Optimization", badge: "Primary" },
-      { name: "JavaScript (ES6+)", level: "Advanced", desc: "Async/Await, DOM manipulation, Clean Modern Syntax", badge: "Core" },
-      { name: "TypeScript", level: "Proficient", desc: "Type safety, Interface definitions, Scalable architectures", badge: "Growing" },
-      { name: "HTML5 & Semantic Markup", level: "Expert", desc: "Accessible, SEO-friendly, W3C standards compliant", badge: "Core" },
-      { name: "Vue.js", level: "Familiar", desc: "Component architecture and reactivity system", badge: "Secondary" },
+      { name: "HTML5 & CSS3", level: "Expert", desc: "Semantic markup, Flexbox, CSS Grid, responsive architecture", badge: "Core" },
+      { name: "JavaScript (ES6+)", level: "Advanced", desc: "Custom interactions, sliders, DOM logic, async workflows", badge: "Core" },
+      { name: "React.js", level: "Advanced", desc: "Reusable components, hooks, state management, clean UI architecture", badge: "Primary" },
+      { name: "Next.js", level: "Advanced", desc: "App Router, SSG/SSR, image optimization, fast production builds", badge: "Primary" },
+      { name: "Tailwind CSS", level: "Expert", desc: "Utility-first styling, design tokens, light/dark themes, responsive grids", badge: "Favorite" },
+      { name: "shadcn/ui", level: "Proficient", desc: "Composable, accessible UI primitives customized to brand systems", badge: "UI Kit" },
     ],
   },
   {
-    category: "Styling & Responsive Design Systems",
-    description: "Translating wireframes and layouts into fluid, accessible, and responsive user interfaces.",
+    category: "CMS & E-Commerce",
+    description: "Shipping high-converting client websites and custom storefront sections across leading platforms.",
     skills: [
-      { name: "Tailwind CSS", level: "Expert", desc: "Custom configuration, Utility-first architecture, Dark mode, JIT", badge: "Favorite" },
-      { name: "CSS3 / Modern CSS", level: "Expert", desc: "Flexbox, CSS Grid, Custom properties, Animations, Media queries", badge: "Core" },
-      { name: "Responsive Web Design", level: "Expert", desc: "Fluid layouts tested for 320px mobile to 4K desktop screens", badge: "Guarantee" },
-      { name: "Bootstrap 5", level: "Advanced", desc: "Rapid grid prototyping, Utility classes, Theme customization", badge: "Solid" },
-      { name: "Design Tokens & UI Kits", level: "Proficient", desc: "Consistent spacing, typography hierarchy, and color palettes", badge: "Design" },
+      { name: "WordPress", level: "Advanced", desc: "Custom client websites, responsive themes, ongoing maintenance", badge: "Client Work" },
+      { name: "Elementor", level: "Expert", desc: "Reusable templates, pixel-perfect responsive landing pages", badge: "No-Code" },
+      { name: "Webflow", level: "Proficient", desc: "Clean classes, responsive layouts, custom interactions", badge: "No-Code" },
+      { name: "Shopify Liquid", level: "Proficient", desc: "Custom mobile-first storefront sections & e-commerce layouts", badge: "E-Commerce" },
+      { name: "Framer", level: "Familiar", desc: "Rapid interactive marketing sites and smooth layout framing", badge: "No-Code" },
     ],
   },
   {
-    category: "Animations & Creative Engineering",
-    description: "Adding delightful micro-interactions, silky smooth scrolling, and dynamic visual flair.",
+    category: "UI, Motion & Performance",
+    description: "Translating designs into smooth, cross-browser tested experiences with tactile interactions.",
     skills: [
-      { name: "Framer Motion", level: "Advanced", desc: "Layout transitions, Scroll animations, Page transitions", badge: "Animation" },
-      { name: "GSAP & ScrollTrigger", level: "Advanced", desc: "Complex timeline choreography, Parallax, Stagger effects", badge: "Creative" },
-      { name: "Lenis Smooth Scroll", level: "Advanced", desc: "Ultra-smooth normalized scroll behaviors across all browsers", badge: "UX" },
-      { name: "WebGL / Canvas (OGL)", level: "Familiar", desc: "Shader effects, Interactive light rays, Dynamic backgrounds", badge: "Creative" },
+      { name: "Figma", level: "Expert", desc: "UI/UX layouts, responsive framing, pixel-perfect Figma-to-code handoff", badge: "Specialty" },
+      { name: "Responsive Design", level: "Expert", desc: "Mobile-first layouts verified from 320px phones to wide desktops", badge: "Guarantee" },
+      { name: "CSS Animations", level: "Advanced", desc: "Keyframes, micro-interactions, GPU-friendly transitions", badge: "Motion" },
+      { name: "GSAP", level: "Advanced", desc: "Scroll-linked choreography, timelines, smooth interactive scenes", badge: "Creative" },
+      { name: "Swiper", level: "Advanced", desc: "Touch-friendly sliders, carousels, custom navigation controls", badge: "UI" },
+      { name: "Cross-Browser Debugging", level: "Advanced", desc: "Layout consistency, speed tuning, and client site troubleshooting", badge: "QA" },
     ],
   },
   {
-    category: "Design, CMS & Tooling",
-    description: "Bridging the entire workflow from initial Figma concepts to version control and deployment.",
+    category: "AI-Assisted Development",
+    description: "Leveraging AI tools to accelerate delivery while maintaining strict human code review quality.",
     skills: [
-      { name: "Figma to Code", level: "Expert", desc: "Pixel-perfect conversion with clean semantics and responsiveness", badge: "Specialty" },
-      { name: "Git & GitHub", level: "Advanced", desc: "Branching strategies, Pull requests, Merge conflict resolution", badge: "Workflow" },
-      { name: "WordPress & Elementor", level: "Advanced", desc: "Fast custom builds, Theme customizations, Page builders", badge: "No-Code" },
-      { name: "Webflow", level: "Proficient", desc: "Responsive layout design, CMS structure, Custom code embeds", badge: "No-Code" },
-      { name: "Vercel & Netlify", level: "Advanced", desc: "CI/CD automated deployments, Custom domains, Serverless", badge: "DevOps" },
+      { name: "ChatGPT", level: "Advanced", desc: "Rapid ideation, debugging assistance, and content structuring", badge: "AI" },
+      { name: "Claude", level: "Advanced", desc: "Code prototyping, refactoring, and architectural problem-solving", badge: "AI" },
+      { name: "Prompt Engineering", level: "Proficient", desc: "Clear, context-rich prompts for reliable development outputs", badge: "Workflow" },
+      { name: "AI Coding Workflows", level: "Advanced", desc: "Faster scaffolding, prototyping, and iterative UI implementation", badge: "Velocity" },
+      { name: "Agent Prototyping", level: "Proficient", desc: "Exploring automated workflows and interactive prototypes", badge: "Modern" },
+      { name: "AI-Assisted Code Review", level: "Advanced", desc: "Always reviewing, validating, and refining generated code", badge: "Quality" },
+    ],
+  },
+  {
+    category: "Tools & Deployment",
+    description: "Version control, workspace tooling, documentation, and smooth production deployments.",
+    skills: [
+      { name: "Git & GitHub", level: "Advanced", desc: "Branching, pull requests, backups, clean commit workflows", badge: "Workflow" },
+      { name: "VS Code", level: "Expert", desc: "Daily dev environment, extensions, rapid debugging", badge: "Editor" },
+      { name: "Notion", level: "Proficient", desc: "Project specs, task tracking, and documentation", badge: "Ops" },
+      { name: "Vercel", level: "Advanced", desc: "Automated CI/CD deploys, preview links, custom domains", badge: "Deploy" },
     ],
   },
 ];
@@ -403,40 +447,40 @@ export const SKILL_HIGHLIGHTS = [
   {
     num: "02",
     title: "Pixel-Perfect Fidelity",
-    desc: "Tight alignment with design files. Spacing, typography, border radius, and colors match exactly.",
+    desc: "Tight alignment with Figma files. Spacing, typography, border radius, and colors match cleanly.",
   },
   {
     num: "03",
-    title: "Optimal Web Vitals",
-    desc: "Fast First Contentful Paint (FCP), minimal layout shifts (CLS), and high Google PageSpeed scores.",
+    title: "Performance & Debugging",
+    desc: "Clean semantic markup, cross-browser troubleshooting, and fast load times across devices.",
   },
   {
     num: "04",
-    title: "Clean, Maintainable Code",
-    desc: "Modular components, consistent naming conventions, and well-structured project architecture.",
+    title: "AI-Assisted Workflow",
+    desc: "Faster prototyping and iteration with AI tools — paired with careful human code review.",
   },
 ];
 
 export const FAQS = [
   {
-    title: "What technologies does ByMohammadTahir specialize in?",
+    title: "What technologies does Mo. Tahir Kalaiwala specialize in?",
     answer:
-      "I specialize in frontend technologies including React.js, Next.js (App & Pages Router), JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS, Bootstrap, Framer Motion, and GSAP. I also have deep experience converting Figma & Adobe XD designs into responsive, clean code.",
+      "I specialize in HTML5, CSS3, JavaScript (ES6+), React.js, Next.js, Tailwind CSS, shadcn/ui, GSAP, Swiper, WordPress, Elementor, Webflow, Shopify Liquid, and Framer — plus AI-assisted development workflows with Claude and ChatGPT.",
   },
   {
     title: "Are your websites fully responsive across mobile, tablet, and desktop?",
     answer:
-      "Yes, 100%! Every interface is built with a mobile-first philosophy, meticulously tested across all viewports (from small 320px mobile screens to large 4K monitors) to guarantee seamless layout, readability, and interaction.",
+      "Yes, 100%! Every interface is built with a mobile-first philosophy and tested across mobile (from 320px), tablet, laptop, and desktop viewports to prevent layout breakages.",
   },
   {
     title: "What is the typical timeline for a web project?",
     answer:
-      "A standard landing page or portfolio takes 3-7 days, while full multi-page web applications and SaaS platforms typically take 2-4 weeks depending on requirements and custom features.",
+      "A standard landing page or portfolio takes 3–7 days, while full multi-page web applications, CMS sites, or e-commerce builds typically take 2–4 weeks depending on scope.",
   },
   {
-    title: "How can I reach out or book a consultation?",
+    title: "Are you open to remote roles or freelance work?",
     answer:
-      "You can directly call or message me at +91 6355744550, send an email to kalaiwalatahir@gmail.com, or use the Contact form on this site. I respond within 24 hours.",
+      "Yes! I am based in Surat, Gujarat, India and open to remote roles, freelance projects, and contract work. Call or WhatsApp me at +91 6355744550 or email kalaiwalatahir@gmail.com.",
   },
 ];
 

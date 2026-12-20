@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Moon, Sun, MessageCircle } from "lucide-react";
+import { Menu, X, Moon, Sun, MessageCircle, Download } from "lucide-react";
 import { NAV_LINKS, PROJECTS, SITE } from "@/data/portfolio";
 import { useTheme } from "../ThemeProvider";
 import LiveClock from "../LiveClock";
@@ -90,8 +90,19 @@ export default function Header({ id }) {
             </span>
           </Link>
 
-          {/* Right: Tools (WhatsApp + Theme Toggle + Keycap CTA) */}
+          {/* Right: Tools (Resume + Theme Toggle + WhatsApp + Keycap CTA) */}
           <div className="flex items-center justify-end gap-2">
+            <a
+              href={SITE.resumeHref}
+              download={SITE.resumeFilename}
+              title="Download Résumé"
+              aria-label="Download Résumé PDF"
+              className="hidden xl:inline-flex pill-glass px-3.5 h-9 rounded-full items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-2 hover:text-foreground transition-colors flex-shrink-0"
+            >
+              <span>Résumé</span>
+              <Download className="w-3.5 h-3.5" />
+            </a>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -198,10 +209,18 @@ export default function Header({ id }) {
             <div className="flex items-center justify-between text-xs text-ink-muted">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-status" />
-                {SITE.availability}
+                {SITE.availabilityShort}
               </span>
               <LiveClock />
             </div>
+            <a
+              href={SITE.resumeHref}
+              download={SITE.resumeFilename}
+              className="w-full inline-flex items-center justify-center gap-2 border border-border bg-surface text-foreground py-2.5 px-3 rounded-full text-xs font-mono uppercase tracking-[0.08em] hover:border-border-strong transition-colors"
+            >
+              <span>Download Résumé</span>
+              <Download className="w-3.5 h-3.5" />
+            </a>
             <div className="grid grid-cols-2 gap-2.5">
               <Link
                 href={SITE.phoneHref}

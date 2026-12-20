@@ -1,6 +1,6 @@
 'use client';
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Download, Github, Moon, Sun } from "lucide-react";
 import { SITE } from "@/data/portfolio";
 import { useTheme } from "../ThemeProvider";
 import LiveClock from "../LiveClock";
@@ -101,13 +101,17 @@ const Footer = () => {
 
           <div className="grid grid-rows-2 gap-3 sm:gap-4">
             <a
-              href={SITE.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-status/60 px-5 py-4 flex items-center justify-between transition-colors"
+              href={SITE.resumeHref}
+              download={SITE.resumeFilename}
+              className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-white/30 px-5 py-4 flex items-center justify-between transition-colors"
             >
-              <span className="text-sm sm:text-base font-medium text-white">WhatsApp</span>
-              <ArrowUpRight className="w-4 h-4 text-white/60 group-hover:text-status transition-colors" />
+              <span className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-white">
+                <Download className="w-4 h-4 text-[#ff8452]" />
+                Résumé
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-white/50 group-hover:text-white transition-colors">
+                PDF
+              </span>
             </a>
             <a
               href={SITE.linkedinHref}
@@ -147,20 +151,35 @@ const Footer = () => {
           </div>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/45 mb-2">
-              Local Time
+              Location &amp; Time
             </p>
             <p className="text-white/85">
-              India · <LiveClock className="text-white/70" />
+              {SITE.location} · <LiveClock className="text-white/70" />
             </p>
           </div>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/45 mb-2">
-              Pages
+              Links
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-white/75">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <a
+                href={SITE.githubHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-white transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={SITE.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-status transition-colors"
+              >
+                WhatsApp
+              </a>
               <Link href="/skills" className="hover:text-white transition-colors">Skills</Link>
-              <Link href="/projects" className="hover:text-white transition-colors">Work</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
           </div>

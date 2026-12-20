@@ -76,7 +76,7 @@ export default function Tabs() {
         </div>
 
         <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
-          {activeTab === 'timeline' ? '03 Roles · 2020–Now' : '04 Highlights'}
+          {activeTab === 'timeline' ? '02 Roles · 2022–Now' : '04 Highlights'}
         </span>
       </div>
 
@@ -117,7 +117,7 @@ export default function Tabs() {
                         </h3>
                       </div>
                       <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-accent mt-1">
-                        {item.company}
+                        {item.company}{item.location ? ` · ${item.location}` : ''}
                       </p>
                       <p className="text-xs sm:text-sm text-ink-2 leading-relaxed mt-2">
                         {item.description}

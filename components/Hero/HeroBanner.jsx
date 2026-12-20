@@ -1,7 +1,7 @@
 'use client';
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import CallFreeBtn from "../CommenElements/CallFreeBtn";
 import LiveClock from "../LiveClock";
@@ -30,11 +30,11 @@ const HeroBanner = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-status opacity-70" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-status" />
             </span>
-            <span className="text-shimmer font-medium">{SITE.availability}</span>
+            <span className="text-shimmer font-medium">{SITE.availabilityShort}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[11px] sm:text-xs uppercase tracking-[0.1em] text-ink-muted">
-            <span>{SITE.location} · Remote Worldwide</span>
+            <span>{SITE.location}</span>
             <LiveClock className="text-ink-2" />
           </div>
         </motion.div>
@@ -49,7 +49,7 @@ const HeroBanner = () => {
               transition={{ duration: 0.45, delay: 0.08, ease: EDITORIAL_EASE }}
               className="font-mono text-xs sm:text-[13px] text-ink-muted mb-4 sm:mb-5"
             >
-              {SITE.role} — Crafting interfaces since 2020
+              {SITE.name} · {SITE.role}
             </motion.p>
 
             <h1 className="font-display text-[clamp(2.45rem,6.6vw,6rem)] font-medium tracking-[-0.05em] leading-[0.95] text-foreground">
@@ -85,7 +85,7 @@ const HeroBanner = () => {
               transition={{ duration: 0.55, delay: 0.48, ease: EDITORIAL_EASE }}
               className="mt-6 sm:mt-7 text-base sm:text-lg lg:text-xl text-ink-2 leading-relaxed max-w-xl"
             >
-              As a web developer, I am proficient in a variety of programming languages and frameworks, including HTML, CSS, JavaScript, React, and Next.js.
+              Front-End Developer with 4 years of experience building responsive websites, e-commerce experiences and interactive interfaces — translating Figma into clean React, Next.js, Webflow &amp; Shopify builds.
             </motion.p>
 
             <motion.div
@@ -102,13 +102,21 @@ const HeroBanner = () => {
                   href="/projects"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border-strong bg-surface text-foreground text-sm sm:text-[15px] font-medium hover:border-foreground transition-colors"
                 >
-                  <span>View Selected Work</span>
+                  <span>View Work</span>
                   <span className="font-mono text-xs text-ink-muted">
                     [{String(PROJECTS.length).padStart(2, "0")}]
                   </span>
                   <ArrowDownRight className="w-4 h-4" />
                 </Link>
               </MagneticButton>
+              <a
+                href={SITE.resumeHref}
+                download={SITE.resumeFilename}
+                className="editorial-link font-mono text-xs uppercase tracking-[0.12em] text-ink-2 hover:text-foreground px-2 py-2"
+              >
+                <span>Download résumé</span>
+                <Download className="w-3.5 h-3.5" />
+              </a>
             </motion.div>
           </div>
 

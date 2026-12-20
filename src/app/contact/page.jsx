@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Mail, MessageCircle, PhoneCall, Check } from "lucide-react";
+import { Mail, MessageCircle, PhoneCall, Check, Github, Download } from "lucide-react";
 import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
 import LinkedInIcon from "../../../components/CommenElements/LinkedInIcon";
@@ -119,9 +119,48 @@ export default function Contact() {
                   LinkedIn
                 </p>
                 <p className="text-base font-semibold text-foreground mt-0.5 truncate">
-                  Mo Tahir Kalaiwala
+                  {SITE.name}
                 </p>
                 <p className="text-xs text-ink-muted">Connect professionally</p>
+              </div>
+            </a>
+
+            <a
+              href={SITE.githubHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group p-5 sm:p-6 rounded-2xl border border-border bg-surface hover:border-border-strong transition-colors flex items-center gap-4"
+            >
+              <span className="w-12 h-12 rounded-xl bg-surface-muted text-foreground inline-flex items-center justify-center flex-shrink-0 group-hover:bg-foreground group-hover:text-background transition-colors">
+                <Github className="w-5 h-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                  GitHub
+                </p>
+                <p className="text-base font-semibold text-foreground mt-0.5 truncate">
+                  {SITE.githubHandle}
+                </p>
+                <p className="text-xs text-ink-muted">{SITE.location}</p>
+              </div>
+            </a>
+
+            <a
+              href={SITE.resumeHref}
+              download={SITE.resumeFilename}
+              className="group p-5 sm:p-6 rounded-2xl border border-border bg-surface hover:border-accent transition-colors flex items-center gap-4"
+            >
+              <span className="w-12 h-12 rounded-xl bg-accent-soft text-accent inline-flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-white transition-colors">
+                <Download className="w-5 h-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                  Résumé (PDF)
+                </p>
+                <p className="text-base font-semibold text-foreground mt-0.5 truncate">
+                  Download CV
+                </p>
+                <p className="text-xs text-ink-muted">Updated 4 yrs experience</p>
               </div>
             </a>
           </div>

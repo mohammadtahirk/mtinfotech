@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import Headings from "../Headings";
 import Tabs from "./Tabs";
 import { FadeUp, NumberTicker, ParallaxFrame, SpotlightCard } from "../Motion";
-import { SITE, STATS } from "@/data/portfolio";
+import { STATS } from "@/data/portfolio";
 
 const WorkHistory = () => {
   return (
@@ -80,7 +80,7 @@ const WorkHistory = () => {
                 <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3 text-white">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/75">
-                      {SITE.location} · Remote
+                      Surat, India · Remote
                     </p>
                     <p className="text-sm font-medium leading-tight mt-0.5">
                       Design × Frontend Studio
