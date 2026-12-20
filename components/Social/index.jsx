@@ -2,16 +2,20 @@
 import Image from "next/image";
 import { SOCIAL_TICKER, TECH_TICKER } from "@/data/portfolio";
 
-function TickerItem({ item }) {
+function TickerItem({ item, monoInvert = false }) {
   const inner = (
-    <span className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-border bg-surface text-foreground text-sm font-medium whitespace-nowrap transition-colors hover:border-border-strong">
+    <span className="group inline-flex items-center gap-3 px-5 py-3 rounded-full border border-border bg-surface text-foreground text-sm font-medium whitespace-nowrap transition-colors hover:border-border-strong">
       <span className="w-5 h-5 flex-shrink-0 inline-flex items-center justify-center">
         <Image
           src={item.icon}
           width={20}
           height={20}
           alt={item.label}
-          className="w-5 h-5 object-contain opacity-80"
+          className={`w-5 h-5 object-contain transition-opacity duration-200 ${
+            monoInvert
+              ? "social-ticker-icon opacity-80 group-hover:opacity-100"
+              : "opacity-90 group-hover:opacity-100"
+          }`}
         />
       </span>
       <span>{item.label}</span>
@@ -53,7 +57,7 @@ export default function Social() {
         <div className="flex overflow-hidden">
           <div className="flex gap-3 pr-3 animate-marquee-reverse ticker-track w-max">
             {socialLoop.map((item, idx) => (
-              <TickerItem key={`social-${idx}`} item={item} />
+              <TickerItem key={`social-${idx}`} item={item} monoInvert />
             ))}
           </div>
         </div>

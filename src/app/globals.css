@@ -130,6 +130,16 @@ html.lenis body {
   border: 1px solid var(--line);
 }
 
+/* Theme-aware monochrome social SVGs (stored as white paths) */
+:root .social-ticker-icon,
+[data-theme="light"] .social-ticker-icon {
+  filter: brightness(0);
+}
+
+[data-theme="dark"] .social-ticker-icon {
+  filter: none;
+}
+
 /* Marquee ticker fade mask & pause-on-hover */
 .ticker-mask {
   -webkit-mask-image: linear-gradient(
