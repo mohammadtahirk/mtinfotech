@@ -83,7 +83,7 @@ export default function FeaturedWork() {
 
                   {/* Right Visual Column */}
                   <div className="md:col-span-6 lg:col-span-7 relative min-h-[220px] sm:min-h-[280px] md:min-h-[340px] bg-surface-muted p-4 sm:p-6 order-1 md:order-2 flex items-center">
-                    <div className="relative w-full h-full min-h-[200px] sm:min-h-[260px] md:min-h-[300px] rounded-xl overflow-hidden border border-border/70">
+                    <div className="relative w-full h-full min-h-[200px] sm:min-h-[260px] md:min-h-[300px] rounded-xl overflow-hidden border border-border">
                       <Image
                         src={project.image}
                         alt={project.title}

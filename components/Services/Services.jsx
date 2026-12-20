@@ -36,7 +36,7 @@ const Services = () => {
         <StaggerGrid stagger={0.09} className="border-t border-border divide-y divide-border">
           {SERVICES.map((service) => (
             <StaggerItem key={service.number}>
-              <div className="group py-8 sm:py-10 grid md:grid-cols-12 gap-4 sm:gap-6 items-start md:items-center transition-colors hover:bg-surface/70 -mx-3 px-3 sm:-mx-5 sm:px-5 rounded-xl">
+              <div className="group py-7 sm:py-10 grid md:grid-cols-12 gap-4 sm:gap-6 items-start md:items-center transition-colors hover:bg-surface sm:-mx-5 sm:px-5 rounded-xl">
                 <div className="md:col-span-2 flex items-center gap-3">
                   <span className="font-mono text-sm text-accent font-medium">
                     {service.number}

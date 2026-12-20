@@ -44,7 +44,7 @@ export default function Social() {
   return (
     <section
       aria-label="Technologies and social links"
-      className="py-6 sm:py-8 border-y border-border bg-surface/40 overflow-hidden"
+      className="py-6 sm:py-8 border-y border-border bg-surface overflow-hidden"
     >
       <div className="space-y-3 ticker-mask">
         <div className="flex overflow-hidden">

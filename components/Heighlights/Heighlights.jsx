@@ -7,7 +7,7 @@ import { TESTIMONIAL } from "@/data/portfolio";
 
 const Heighlights = () => {
   return (
-    <section className="py-16 sm:py-24 lg:py-28 border-t border-border bg-surface/50">
+    <section className="py-14 sm:py-24 lg:py-28 border-t border-border bg-surface">
       <div className="container mx-auto">
         <FadeUp className="mb-10 sm:mb-14">
           <Headings
@@ -69,7 +69,7 @@ const Heighlights = () => {
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] opacity-65">
                 Measured Result
               </span>
-              <p className="font-display font-medium text-6xl sm:text-7xl lg:text-[78px] leading-none tracking-[-0.05em] mt-4 text-[#ff8452]">
+              <p className="font-display font-medium text-5xl sm:text-7xl lg:text-[78px] leading-none tracking-[-0.05em] mt-4 text-[#ff8452]">
                 <NumberTicker value={TESTIMONIAL.metric} duration={1.5} />
               </p>
               <p className="mt-4 text-sm sm:text-base opacity-80 leading-relaxed max-w-xs">

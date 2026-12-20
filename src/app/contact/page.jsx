@@ -302,8 +302,8 @@ export default function Contact() {
             </div>
 
             {isSuccess ? (
-              <div className="p-8 sm:p-10 text-center bg-background rounded-xl border border-status/30">
-                <div className="w-14 h-14 rounded-full bg-status/15 text-status flex items-center justify-center mx-auto mb-4">
+              <div className="p-6 sm:p-10 text-center bg-background rounded-xl border border-[#16a34a]/30">
+                <div className="w-14 h-14 rounded-full bg-[#16a34a]/15 text-status flex items-center justify-center mx-auto mb-4">
                   <Check className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-semibold text-foreground mb-2">
@@ -326,7 +326,7 @@ export default function Contact() {
                 {errorMsg && (
                   <div
                     role="alert"
-                    className="flex items-start gap-3 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3.5 text-sm text-foreground"
+                    className="flex items-start gap-3 rounded-xl border border-[#e04f1f]/40 bg-accent-soft px-4 py-3.5 text-sm text-foreground"
                   >
                     <AlertCircle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
                     <div className="space-y-1">

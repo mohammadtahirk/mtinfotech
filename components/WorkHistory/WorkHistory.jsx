@@ -98,8 +98,8 @@ const WorkHistory = () => {
             </div>
 
             {/* Dual Mini Bento Strip */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-border bg-foreground text-background p-5 flex flex-col justify-between min-h-[112px]">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:gap-4">
+              <div className="rounded-2xl border border-border bg-foreground text-background p-4 sm:p-5 flex flex-col justify-between min-h-[108px] sm:min-h-[112px]">
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] opacity-65">
                   Focus
                 </span>
@@ -115,7 +115,7 @@ const WorkHistory = () => {
 
               <Link
                 href="/contact"
-                className="group rounded-2xl border border-accent/30 bg-accent-soft p-5 flex flex-col justify-between min-h-[112px] transition-colors hover:border-accent"
+                className="group rounded-2xl border border-accent bg-accent-soft p-4 sm:p-5 flex flex-col justify-between min-h-[108px] sm:min-h-[112px] transition-colors hover:bg-surface"
               >
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-accent font-medium">

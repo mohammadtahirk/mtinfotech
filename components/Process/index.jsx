@@ -5,7 +5,7 @@ import { PROCESS_STEPS } from "@/data/portfolio";
 
 export default function Process() {
   return (
-    <section id="process" className="py-16 sm:py-24 lg:py-28 border-t border-border bg-surface/40">
+    <section id="process" className="py-14 sm:py-24 lg:py-28 border-t border-border">
       <div className="container mx-auto">
         <FadeUp className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
           <Headings

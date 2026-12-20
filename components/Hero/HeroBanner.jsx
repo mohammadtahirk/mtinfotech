@@ -52,7 +52,7 @@ const HeroBanner = () => {
               {SITE.name} · {SITE.role}
             </motion.p>
 
-            <h1 className="font-display text-[clamp(2.45rem,6.6vw,6rem)] font-medium tracking-[-0.05em] leading-[0.95] text-foreground">
+            <h1 className="font-display text-[clamp(2.15rem,6.4vw,6rem)] font-medium tracking-[-0.05em] leading-[0.96] text-foreground">
               <BlurText text="Web designer" delay={0.12} step={0.07} />
               <span className="block">
                 <motion.span

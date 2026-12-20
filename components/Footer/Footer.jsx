@@ -24,7 +24,7 @@ const Footer = () => {
               <span className="w-2 h-2 rounded-full bg-status" />
               Open for new projects
             </p>
-            <h2 className="font-display text-[clamp(2.5rem,7vw,5.75rem)] font-medium tracking-[-0.05em] leading-[0.94] text-white">
+            <h2 className="font-display text-[clamp(2.2rem,7vw,5.75rem)] font-medium tracking-[-0.05em] leading-[0.95] text-white">
               Let&apos;s{" "}
               <span className="font-display font-light text-[#ff8452]">
                 build
@@ -58,10 +58,10 @@ const Footer = () => {
         </FadeUp>
 
         {/* Actionist-inspired Bento Navigation Cards with Spotlight */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-10 sm:my-14">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-10 sm:my-14">
           <SpotlightCard
             spotlightColor="rgba(255, 132, 82, 0.16)"
-            className="col-span-2 rounded-2xl bg-footer-surface border border-footer-line hover:border-white/30 transition-colors"
+            className="min-[360px]:col-span-2 rounded-2xl bg-footer-surface border border-footer-line hover:border-white/30 transition-colors"
           >
             <Link
               href="/projects"
@@ -103,7 +103,7 @@ const Footer = () => {
             <a
               href={SITE.resumeHref}
               download={SITE.resumeFilename}
-              className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-white/30 px-5 py-4 flex items-center justify-between transition-colors"
+              className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-white/30 px-4 sm:px-5 py-4 flex items-center justify-between gap-2 transition-colors"
             >
               <span className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-white">
                 <Download className="w-4 h-4 text-[#ff8452]" />
@@ -117,7 +117,7 @@ const Footer = () => {
               href={SITE.linkedinHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-[#0A66C2] px-5 py-4 flex items-center justify-between transition-colors"
+              className="group rounded-2xl bg-footer-surface border border-footer-line hover:border-[#0A66C2] px-4 sm:px-5 py-4 flex items-center justify-between gap-2 transition-colors"
             >
               <span className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-white">
                 <LinkedInIcon size={15} className="text-white/80" />
@@ -187,7 +187,7 @@ const Footer = () => {
 
         {/* Giant Brand Wordmark */}
         <div className="pt-4 pb-6 border-t border-footer-line select-none overflow-hidden" aria-hidden="true">
-          <p className="text-[clamp(1.65rem,9.6vw,8.4rem)] font-semibold tracking-[-0.05em] leading-[0.9] text-white/[0.08] whitespace-nowrap text-center">
+          <p className="text-[clamp(1.55rem,9.4vw,8.4rem)] font-semibold tracking-[-0.05em] leading-[0.9] text-white/[0.08] whitespace-nowrap text-center">
             {SITE.brand}
           </p>
         </div>

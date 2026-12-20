@@ -176,7 +176,7 @@ export default function Projects() {
                     href={`/projects/${project.slug}`}
                     className="md:col-span-6 lg:col-span-7 relative min-h-[220px] sm:min-h-[280px] bg-surface-muted p-4 sm:p-6 order-1 md:order-2 flex items-center"
                   >
-                    <div className="relative w-full h-full min-h-[200px] sm:min-h-[260px] rounded-xl overflow-hidden border border-border/70">
+                    <div className="relative w-full h-full min-h-[200px] sm:min-h-[260px] rounded-xl overflow-hidden border border-border">
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -202,7 +202,7 @@ export default function Projects() {
                     href={`/projects/${project.slug}`}
                     className="block p-3 sm:p-4 bg-surface-muted border-b border-border"
                   >
-                    <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-border/70">
+                    <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-border">
                       <Image
                         src={project.image}
                         alt={project.title}

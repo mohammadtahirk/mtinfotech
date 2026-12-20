@@ -174,7 +174,7 @@ export default function Toolkit() {
                     {group.tools.map((tool) => (
                       <li
                         key={tool.name}
-                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-border bg-background/80 text-sm font-medium text-foreground transition-all duration-200 hover:border-border-strong hover:bg-surface hover:-translate-y-px"
+                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-border bg-background text-sm font-medium text-foreground transition-all duration-200 hover:border-border-strong hover:bg-surface hover:-translate-y-px"
                       >
                         <span className="w-5 h-5 flex-shrink-0 inline-flex items-center justify-center">
                           {tool.icon}

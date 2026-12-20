@@ -97,7 +97,7 @@ export default function Tabs() {
                 return (
                   <div
                     key={item.year}
-                    className="group py-5 sm:py-6 grid sm:grid-cols-12 gap-2 sm:gap-5 items-start transition-colors hover:bg-background/60 -mx-2 px-2 rounded-xl"
+                    className="group py-5 sm:py-6 grid sm:grid-cols-12 gap-2 sm:gap-5 items-start transition-colors hover:bg-background sm:-mx-2 sm:px-2 rounded-xl"
                   >
                     <div className="sm:col-span-4 flex items-center gap-2.5 pt-0.5">
                       <span
@@ -141,7 +141,7 @@ export default function Tabs() {
                 return (
                   <div
                     key={fact.num}
-                    className="group rounded-2xl border border-border bg-background/70 p-5 flex flex-col justify-between gap-5 transition-all duration-200 hover:border-border-strong hover:bg-surface"
+                    className="group rounded-2xl border border-border bg-background p-5 flex flex-col justify-between gap-5 transition-all duration-200 hover:border-border-strong hover:bg-surface"
                   >
                     <div className="flex items-center justify-between">
                       <span className="w-9 h-9 rounded-xl bg-surface border border-border text-foreground inline-flex items-center justify-center group-hover:bg-accent group-hover:text-white group-hover:border-accent transition-colors">

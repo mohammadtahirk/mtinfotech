@@ -92,7 +92,7 @@ export default function ProjectDetail({ params }) {
 
         {/* Showcase Image */}
         <div className="mt-10 rounded-2xl border border-border bg-surface p-3 sm:p-5">
-          <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-surface-muted border border-border/70">
+          <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-surface-muted border border-border">
             <Image
               src={project.image}
               alt={project.title}
