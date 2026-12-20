@@ -1,24 +1,26 @@
+'use client';
 import Image from "next/image";
 import Headings from "../Headings";
 import CallFreeBtn from "../CommenElements/CallFreeBtn";
+import { BorderBeam, FadeUp, MagneticButton, NumberTicker } from "../Motion";
 import { TESTIMONIAL } from "@/data/portfolio";
 
 const Heighlights = () => {
   return (
     <section className="py-16 sm:py-24 lg:py-28 border-t border-border bg-surface/50">
       <div className="container mx-auto">
-        <div className="mb-10 sm:mb-14">
+        <FadeUp className="mb-10 sm:mb-14">
           <Headings
             index="05"
             subTitle="Highlights · Client Note"
             title="In their"
             innerTitle="own words."
           />
-        </div>
+        </FadeUp>
 
         <div className="grid lg:grid-cols-12 gap-6 items-stretch">
           {/* Oversized Editorial Quote */}
-          <div className="lg:col-span-8 rounded-2xl border border-border bg-surface p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
+          <FadeUp className="lg:col-span-8 rounded-2xl border border-border bg-surface p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10">
             <div>
               <span
                 aria-hidden="true"
@@ -55,29 +57,35 @@ const Heighlights = () => {
                 SaaS Platform &amp; Landing
               </span>
             </div>
-          </div>
+          </FadeUp>
 
-          {/* Impact Metric Card */}
-          <div className="lg:col-span-4 rounded-2xl border border-border bg-foreground text-background p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
-            <div>
+          {/* Impact Metric Card with Magic UI NumberTicker + BorderBeam */}
+          <FadeUp
+            delay={0.12}
+            className="relative lg:col-span-4 rounded-2xl border border-border bg-foreground text-background p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 overflow-hidden"
+          >
+            <BorderBeam />
+            <div className="relative z-10">
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] opacity-65">
                 Measured Result
               </span>
               <p className="font-display font-medium text-6xl sm:text-7xl lg:text-[78px] leading-none tracking-[-0.05em] mt-4 text-[#ff8452]">
-                {TESTIMONIAL.metric}
+                <NumberTicker value={TESTIMONIAL.metric} duration={1.5} />
               </p>
               <p className="mt-4 text-sm sm:text-base opacity-80 leading-relaxed max-w-xs">
                 {TESTIMONIAL.metricLabel}
               </p>
             </div>
 
-            <div className="pt-6 border-t border-white/15">
+            <div className="relative z-10 pt-6 border-t border-white/15">
               <p className="text-xs opacity-65 mb-4">
                 Have a similar web product or redesign in mind?
               </p>
-              <CallFreeBtn className="!bg-[#f6f4ee] !text-[#111110] !border-[#bdb7ab] !shadow-[0_3px_0_0_#9b9487] w-full" />
+              <MagneticButton className="w-full" strength={0.12}>
+                <CallFreeBtn className="!bg-[#f6f4ee] !text-[#111110] !border-[#bdb7ab] !shadow-[0_3px_0_0_#9b9487] w-full" />
+              </MagneticButton>
             </div>
-          </div>
+          </FadeUp>
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, LayoutGrid, Rows3 } from "lucide-react";
 import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
+import { FadeUp, SpotlightCard } from "../../../components/Motion";
 import { PROCESS_STEPS, PROJECT_CATEGORIES, PROJECTS } from "@/data/portfolio";
 
 export default function Projects() {
@@ -115,11 +116,10 @@ export default function Projects() {
         {filteredProjects.length > 0 ? (
           viewMode === "list" ? (
             <div className="flex flex-col gap-5 sm:gap-6 mb-16 sm:mb-24">
-              {filteredProjects.map((project) => (
-                <article
-                  key={project.id}
-                  className="group grid md:grid-cols-12 rounded-2xl border border-border bg-surface overflow-hidden transition-all duration-300 hover:border-border-strong hover:shadow-[0_14px_40px_-24px_rgba(17,17,16,0.28)]"
-                >
+              {filteredProjects.map((project, idx) => (
+                <FadeUp key={project.id} delay={idx * 0.05}>
+                  <SpotlightCard className="group rounded-2xl border border-border bg-surface transition-all duration-300 hover:border-border-strong hover:shadow-[0_14px_40px_-24px_rgba(17,17,16,0.28)]">
+                    <article className="grid md:grid-cols-12">
                   <div className="md:col-span-6 lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7 order-2 md:order-1">
                     <div className="flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
                       <span className="uppercase tracking-[0.08em]">
@@ -186,7 +186,9 @@ export default function Projects() {
                       />
                     </div>
                   </Link>
-                </article>
+                    </article>
+                  </SpotlightCard>
+                </FadeUp>
               ))}
             </div>
           ) : (

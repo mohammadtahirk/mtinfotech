@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
+import { SpotlightCard } from "../../../components/Motion";
 import { SITE, SKILL_CATEGORIES, SKILL_HIGHLIGHTS } from "@/data/portfolio";
 
 export const metadata = {
@@ -71,29 +72,31 @@ export default function Skills() {
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {cat.skills.map((skill) => (
-                  <div
+                  <SpotlightCard
                     key={skill.name}
-                    className="rounded-2xl border border-border bg-surface p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors hover:border-border-strong"
+                    className="rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong"
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-3 mb-2.5">
-                        <h3 className="text-base sm:text-lg font-semibold text-foreground">
-                          {skill.name}
-                        </h3>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-1 rounded-full bg-surface-muted text-ink-2 flex-shrink-0">
-                          {skill.level}
-                        </span>
+                    <div className="p-5 sm:p-6 flex flex-col justify-between gap-5 h-full">
+                      <div>
+                        <div className="flex items-start justify-between gap-3 mb-2.5">
+                          <h3 className="text-base sm:text-lg font-semibold text-foreground">
+                            {skill.name}
+                          </h3>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-1 rounded-full bg-surface-muted text-ink-2 flex-shrink-0">
+                            {skill.level}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
+                          {skill.desc}
+                        </p>
                       </div>
-                      <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
-                        {skill.desc}
-                      </p>
-                    </div>
 
-                    <div className="pt-3 border-t border-border flex items-center justify-between font-mono text-[11px]">
-                      <span className="text-ink-muted">Focus</span>
-                      <span className="text-accent font-medium">{skill.badge}</span>
+                      <div className="pt-3 border-t border-border flex items-center justify-between font-mono text-[11px]">
+                        <span className="text-ink-muted">Focus</span>
+                        <span className="text-accent font-medium">{skill.badge}</span>
+                      </div>
                     </div>
-                  </div>
+                  </SpotlightCard>
                 ))}
               </div>
             </section>

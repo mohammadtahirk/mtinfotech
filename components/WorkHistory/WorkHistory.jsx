@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Headings from "../Headings";
 import Tabs from "./Tabs";
+import { FadeUp, NumberTicker, ParallaxFrame, SpotlightCard } from "../Motion";
 import { STATS } from "@/data/portfolio";
 
 const primaryStack = [
@@ -60,7 +61,7 @@ const WorkHistory = () => {
   return (
     <section id="about" className="py-16 sm:py-24 lg:py-28 border-t border-border">
       <div className="container mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
+        <FadeUp className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
           <Headings
             index="04"
             subTitle="Work History · 2020 — Now"
@@ -74,9 +75,9 @@ const WorkHistory = () => {
             <span>Explore full tech stack</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
-        </div>
+        </FadeUp>
 
-        {/* Ruled Editorial Scorecard */}
+        {/* Ruled Editorial Scorecard with Magic UI NumberTicker */}
         <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-border mb-10 sm:mb-14">
           {STATS.map((item, idx) => (
             <div
@@ -87,7 +88,7 @@ const WorkHistory = () => {
                 }`}
             >
               <p className="font-display font-medium text-4xl sm:text-5xl lg:text-[56px] leading-none text-foreground tracking-[-0.045em]">
-                {item.value}
+                <NumberTicker value={item.value} />
               </p>
               <p className="mt-3 text-sm font-medium text-foreground">{item.label}</p>
               <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
@@ -99,7 +100,7 @@ const WorkHistory = () => {
 
         {/* Two-Column Story Tabs + Visual */}
         <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 flex flex-col gap-5 justify-between">
+          <FadeUp className="lg:col-span-7 flex flex-col gap-5 justify-between">
             <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:p-10 flex-1">
               <Tabs />
             </div>
@@ -110,24 +111,31 @@ const WorkHistory = () => {
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {primaryStack.map((item) => (
-                  <div
+                  <SpotlightCard
                     key={item.name}
-                    title={item.name}
-                    className="rounded-xl border border-border bg-surface p-4 flex flex-col items-center justify-center gap-2 text-center transition-all duration-200 hover:border-border-strong hover:-translate-y-0.5"
+                    className="rounded-xl border border-border bg-surface transition-all duration-200 hover:border-border-strong hover:-translate-y-0.5"
                   >
-                    <div className="h-10 flex items-center justify-center">{item.icon}</div>
-                    <div>
-                      <p className="text-xs font-semibold text-foreground leading-tight">{item.name}</p>
-                      <p className="font-mono text-[10px] text-ink-muted mt-0.5">{item.tag}</p>
+                    <div
+                      title={item.name}
+                      className="p-4 flex flex-col items-center justify-center gap-2 text-center h-full"
+                    >
+                      <div className="h-10 flex items-center justify-center">{item.icon}</div>
+                      <div>
+                        <p className="text-xs font-semibold text-foreground leading-tight">{item.name}</p>
+                        <p className="font-mono text-[10px] text-ink-muted mt-0.5">{item.tag}</p>
+                      </div>
                     </div>
-                  </div>
+                  </SpotlightCard>
                 ))}
               </div>
             </div>
-          </div>
+          </FadeUp>
 
-          <div className="lg:col-span-5 rounded-2xl border border-border bg-surface p-3 flex flex-col">
-            <div className="relative flex-1 min-h-[280px] sm:min-h-[360px] rounded-xl overflow-hidden bg-surface-muted">
+          <FadeUp delay={0.12} className="lg:col-span-5 rounded-2xl border border-border bg-surface p-3 flex flex-col">
+            <ParallaxFrame
+              offset={18}
+              className="relative flex-1 min-h-[280px] sm:min-h-[360px] rounded-xl bg-surface-muted"
+            >
               <Image
                 src="/history-work.jpg"
                 alt="ByMohammadTahir workspace preview"
@@ -135,14 +143,14 @@ const WorkHistory = () => {
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover object-center"
               />
-            </div>
+            </ParallaxFrame>
             <div className="flex items-center justify-between pt-3 px-1 font-mono text-[11px] text-ink-muted">
               <span>Experience &amp; Craft</span>
               <Link href="/about" className="text-foreground hover:text-accent transition-colors">
                 Full timeline →
               </Link>
             </div>
-          </div>
+          </FadeUp>
         </div>
       </div>
     </section>

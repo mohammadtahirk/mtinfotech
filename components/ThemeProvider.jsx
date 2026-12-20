@@ -1,5 +1,7 @@
 'use client';
 import { createContext, useContext, useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { ScrollProgress } from './Motion';
 
 const ThemeContext = createContext({
   theme: 'light',
@@ -26,9 +28,12 @@ export function ThemeProvider({ children }) {
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <ThemeContext.Provider value={{ theme, toggleTheme }}>
+        <ScrollProgress />
+        {children}
+      </ThemeContext.Provider>
+    </MotionConfig>
   );
 }
 

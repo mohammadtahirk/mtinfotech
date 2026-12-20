@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
 import LinkedInIcon from "../../../components/CommenElements/LinkedInIcon";
+import { NumberTicker, SpotlightCard } from "../../../components/Motion";
 import { SITE, STATS, TIMELINE, VALUES } from "@/data/portfolio";
 
 export const metadata = {
@@ -153,7 +154,7 @@ export default function About() {
                 }`}
             >
               <p className="font-display font-medium text-4xl sm:text-5xl text-foreground leading-none tracking-[-0.045em]">
-                {item.value}
+                <NumberTicker value={item.value} />
               </p>
               <p className="mt-2.5 text-sm font-medium text-foreground">{item.label}</p>
               <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted mt-0.5">
@@ -210,16 +211,18 @@ export default function About() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {VALUES.map((v) => (
-              <div
+              <SpotlightCard
                 key={v.num}
-                className="rounded-2xl border border-border bg-surface p-6 flex flex-col justify-between gap-6"
+                className="rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong"
               >
-                <span className="font-mono text-xs text-accent font-medium">{v.num}</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">{v.title}</h3>
-                  <p className="text-sm text-ink-2 leading-relaxed">{v.description}</p>
+                <div className="p-6 flex flex-col justify-between gap-6 h-full">
+                  <span className="font-mono text-xs text-accent font-medium">{v.num}</span>
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground mb-2">{v.title}</h3>
+                    <p className="text-sm text-ink-2 leading-relaxed">{v.description}</p>
+                  </div>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </section>
