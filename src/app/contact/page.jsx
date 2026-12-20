@@ -1,26 +1,145 @@
 'use client';
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { Mail, MessageCircle, PhoneCall, Check, Github, Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Mail, MessageCircle, PhoneCall, Check, Github, Download, AlertCircle } from "lucide-react";
 import Headings from "../../../components/Headings";
 import CallFreeBtn from "../../../components/CommenElements/CallFreeBtn";
 import LinkedInIcon from "../../../components/CommenElements/LinkedInIcon";
 import { SITE } from "@/data/portfolio";
 
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  phone: "",
+  projectType: "Web Design & Development",
+  message: "",
+};
+
 export default function Contact() {
+  const [formData, setFormData] = useState(INITIAL_FORM);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [redirectUrl, setRedirectUrl] = useState(`${SITE.fallbackOrigin}/contact?success=true`);
+  const [errorMsg, setErrorMsg] = useState("");
+  const abortRef = useRef(null);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      setRedirectUrl(`${window.location.origin}/contact?success=true`);
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("success") === "true") {
-        setIsSuccess(true);
-      }
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("success") === "true") {
+      setIsSuccess(true);
     }
+
+    // Safety reset if browser restores page from bfcache while submitting
+    const handlePageShow = () => setIsSubmitting(false);
+    window.addEventListener("pageshow", handlePageShow);
+
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+      abortRef.current?.abort();
+    };
   }, []);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errorMsg) setErrorMsg("");
+  };
+
+  const sendViaFormSubmitAjax = async (payload, signal) => {
+    const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: payload.name,
+        email: payload.email,
+        "Phone / WhatsApp": payload.phone || "Not provided",
+        "Project Type": payload.projectType,
+        Message: payload.message,
+        _subject: `New Inquiry: ${payload.projectType} — ${payload.name}`,
+        _template: "box",
+        _captcha: "false",
+      }),
+      signal,
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || (data.success !== true && data.success !== "true")) {
+      throw new Error(
+        data.message || "Email service did not confirm delivery. Please try again or reach out directly."
+      );
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      projectType: formData.projectType,
+      message: formData.message.trim(),
+    };
+
+    if (!payload.name || !payload.email || !payload.message) {
+      setErrorMsg("Please fill in your name, email, and message.");
+      return;
+    }
+
+    setErrorMsg("");
+    setIsSubmitting(true);
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
+    try {
+      // 1) Try custom branded HTML email API route (Resend when RESEND_API_KEY is set)
+      let delivered = false;
+      try {
+        const apiRes = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        const apiData = await apiRes.json().catch(() => ({}));
+        if (apiRes.ok && apiData.ok === true) {
+          delivered = true;
+        } else if (apiRes.status === 400 && apiData.error) {
+          throw new Error(apiData.error);
+        }
+      } catch (innerErr) {
+        if (innerErr.name === "AbortError") throw innerErr;
+        // Fall through cleanly to FormSubmit AJAX if API route signals fallback
+      }
+
+      // 2) Clean AJAX fallback (never redirects / never hangs stuck on Submitting...)
+      if (!delivered) {
+        await sendViaFormSubmitAjax(payload, controller.signal);
+      }
+
+      setIsSuccess(true);
+      setFormData(INITIAL_FORM);
+    } catch (err) {
+      if (err.name === "AbortError") {
+        setErrorMsg(
+          "Request timed out. Please try again, or message directly on WhatsApp / email."
+        );
+      } else {
+        setErrorMsg(
+          err.message ||
+            "Could not send your message right now. Please try again or reach out directly."
+        );
+      }
+    } finally {
+      window.clearTimeout(timeoutId);
+      setIsSubmitting(false);
+    }
+  };
 
   const inputClass =
     "h-12 px-4 text-foreground bg-background border border-border focus:border-foreground focus:ring-1 focus:ring-foreground outline-none rounded-xl w-full block transition-colors text-sm placeholder:text-ink-muted";
@@ -194,25 +313,43 @@ export default function Contact() {
                   Thank you for reaching out! Your message has been sent to{" "}
                   <span className="text-foreground font-medium">{SITE.email}</span>. I will respond shortly.
                 </p>
-                <Link
-                  href="/contact"
+                <button
+                  type="button"
                   onClick={() => setIsSuccess(false)}
-                  className="keycap-btn px-6 py-2.5 rounded-full text-sm font-medium inline-block"
+                  className="keycap-btn px-6 py-2.5 rounded-full text-sm font-medium inline-block cursor-pointer"
                 >
                   Send Another Message
-                </Link>
+                </button>
               </div>
             ) : (
-              <form
-                action="https://formsubmit.co/kalaiwalatahir@gmail.com"
-                method="POST"
-                onSubmit={() => setIsSubmitting(true)}
-                className="space-y-5"
-              >
-                <input type="hidden" name="_next" value={redirectUrl} />
-                <input type="hidden" name="_subject" value="New Project Inquiry - ByMohammadTahir" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_template" value="table" />
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3.5 text-sm text-foreground"
+                  >
+                    <AlertCircle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p className="font-medium leading-snug">{errorMsg}</p>
+                      <p className="text-xs text-ink-2">
+                        Quick fallback:{" "}
+                        <a href={SITE.emailHref} className="underline hover:text-accent">
+                          Email directly
+                        </a>{" "}
+                        or{" "}
+                        <a
+                          href={SITE.whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline hover:text-accent"
+                        >
+                          Chat on WhatsApp
+                        </a>
+                        .
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
@@ -226,6 +363,8 @@ export default function Contact() {
                       type="text"
                       id="name"
                       name="name"
+                      value={formData.name}
+                      onChange={handleChange}
                       required
                       placeholder="e.g. John Doe"
                       className={inputClass}
@@ -242,6 +381,8 @@ export default function Contact() {
                       type="email"
                       id="email"
                       name="email"
+                      value={formData.email}
+                      onChange={handleChange}
                       required
                       placeholder="e.g. john@example.com"
                       className={inputClass}
@@ -260,7 +401,9 @@ export default function Contact() {
                     <input
                       type="tel"
                       id="phone"
-                      name="Phone Number"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
                       placeholder="e.g. +91 6355744550"
                       className={inputClass}
                     />
@@ -274,7 +417,9 @@ export default function Contact() {
                     </label>
                     <select
                       id="projectType"
-                      name="Project Type"
+                      name="projectType"
+                      value={formData.projectType}
+                      onChange={handleChange}
                       className={inputClass}
                     >
                       <option value="Web Design & Development">Web Design &amp; Development</option>
@@ -296,8 +441,10 @@ export default function Contact() {
                   </label>
                   <textarea
                     id="message"
-                    name="Project Details & Message"
+                    name="message"
                     rows={5}
+                    value={formData.message}
+                    onChange={handleChange}
                     required
                     placeholder="Tell me about your project, target audience, timeline, or any specific requirements..."
                     className="p-4 text-foreground bg-background border border-border focus:border-foreground focus:ring-1 focus:ring-foreground outline-none rounded-xl w-full block transition-colors text-sm resize-y placeholder:text-ink-muted"
@@ -308,18 +455,21 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="keycap-btn w-full sm:w-auto font-medium py-3 px-8 rounded-full disabled:opacity-50 cursor-pointer text-sm sm:text-[15px] inline-flex items-center justify-center gap-2"
+                    className="keycap-btn w-full sm:w-auto font-medium py-3 px-8 rounded-full disabled:opacity-60 cursor-pointer text-sm sm:text-[15px] inline-flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
                         <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                        <span>Submitting...</span>
+                        <span>Sending...</span>
                       </>
                     ) : (
                       "Submit Message"
                     )}
                   </button>
-                  <CallFreeBtn label="Or call directly" className="!bg-surface-muted !text-foreground !border-border !shadow-none hover:!border-foreground" />
+                  <CallFreeBtn
+                    label="Or call directly"
+                    className="!bg-surface-muted !text-foreground !border-border !shadow-none hover:!border-foreground"
+                  />
                 </div>
               </form>
             )}
