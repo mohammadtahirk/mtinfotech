@@ -39,14 +39,14 @@ export default function About() {
         <section className="grid lg:grid-cols-12 gap-6 items-stretch mb-14 sm:mb-20">
           <div className="lg:col-span-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 flex flex-col justify-between gap-6">
             <div>
-              <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-surface-muted border border-border/70 mb-5">
+              <div className="relative mx-auto w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden bg-black ring-1 ring-border mb-5">
                 <Image
                   src="/user-img.png"
                   fill
                   alt={SITE.brand}
                   priority
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover object-top"
+                  sizes="208px"
+                  className="object-cover object-center"
                 />
               </div>
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">

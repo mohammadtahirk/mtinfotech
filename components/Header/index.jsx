@@ -38,7 +38,9 @@ export default function Header({ id }) {
     <header
       id={id}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "py-2.5 sm:py-3" : "py-4 sm:py-5"
+        scrolled
+          ? "py-2.5 sm:py-3 bg-background/85 backdrop-blur-md border-b border-border/70"
+          : "py-4 sm:py-5 bg-transparent border-b border-transparent"
       }`}
     >
       <div className="container mx-auto">
@@ -78,13 +80,13 @@ export default function Header({ id }) {
           {/* Brand Wordmark (Left on mobile, Center on desktop) */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 w-fit lg:justify-self-center group"
+            className="pill-glass rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2.5 w-fit lg:justify-self-center group shadow-sm"
             aria-label={`${SITE.brand} Home`}
           >
-            <span className="w-8 h-8 rounded-lg bg-foreground text-background font-mono text-xs font-medium inline-flex items-center justify-center tracking-tight flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <span className="w-7 h-7 rounded-full bg-foreground text-background font-mono text-[11px] font-medium inline-flex items-center justify-center tracking-tight flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
               {SITE.shortMark}
             </span>
-            <span className="font-semibold text-[13px] sm:text-[15px] tracking-tight text-foreground whitespace-nowrap">
+            <span className="font-semibold text-[13px] sm:text-[14px] tracking-tight text-foreground whitespace-nowrap">
               {SITE.brand}
             </span>
           </Link>

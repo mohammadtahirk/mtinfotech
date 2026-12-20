@@ -5,12 +5,7 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import CallFreeBtn from "../CommenElements/CallFreeBtn";
 import LiveClock from "../LiveClock";
-import {
-  BlurText,
-  EDITORIAL_EASE,
-  MagneticButton,
-  ParallaxFrame,
-} from "../Motion";
+import { BlurText, EDITORIAL_EASE, MagneticButton } from "../Motion";
 import { PROJECTS, SITE } from "@/data/portfolio";
 
 const HeroBanner = () => {
@@ -44,10 +39,10 @@ const HeroBanner = () => {
           </div>
         </motion.div>
 
-        {/* Main Hero Grid */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+        {/* Main Hero Grid — side-by-side from tablet (md) upward */}
+        <div className="grid md:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left: Bold Editorial Headline with React Bits BlurText */}
-          <div className="lg:col-span-8">
+          <div className="md:col-span-7 lg:col-span-8">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -57,7 +52,7 @@ const HeroBanner = () => {
               {SITE.role} — Crafting interfaces since 2020
             </motion.p>
 
-            <h1 className="font-display text-[clamp(2.5rem,7.2vw,6.15rem)] font-medium tracking-[-0.05em] leading-[0.94] text-foreground">
+            <h1 className="font-display text-[clamp(2.45rem,6.6vw,6rem)] font-medium tracking-[-0.05em] leading-[0.95] text-foreground">
               <BlurText text="Web designer" delay={0.12} step={0.07} />
               <span className="block">
                 <motion.span
@@ -88,7 +83,7 @@ const HeroBanner = () => {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.48, ease: EDITORIAL_EASE }}
-              className="mt-6 sm:mt-8 text-base sm:text-lg lg:text-xl text-ink-2 leading-relaxed max-w-xl"
+              className="mt-6 sm:mt-7 text-base sm:text-lg lg:text-xl text-ink-2 leading-relaxed max-w-xl"
             >
               As a web developer, I am proficient in a variety of programming languages and frameworks, including HTML, CSS, JavaScript, React, and Next.js.
             </motion.p>
@@ -97,7 +92,7 @@ const HeroBanner = () => {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.58, ease: EDITORIAL_EASE }}
-              className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3 sm:gap-4"
+              className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
             >
               <MagneticButton>
                 <CallFreeBtn />
@@ -117,49 +112,57 @@ const HeroBanner = () => {
             </motion.div>
           </div>
 
-          {/* Right: Editorial Portrait Frame with Parallax */}
+          {/* Right: Properly proportioned circular portrait card */}
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.72, delay: 0.2, ease: EDITORIAL_EASE }}
-            className="lg:col-span-4"
+            transition={{ duration: 0.65, delay: 0.18, ease: EDITORIAL_EASE }}
+            className="md:col-span-5 lg:col-span-4 w-full max-w-[300px] sm:max-w-[320px] md:max-w-[330px] lg:max-w-[360px] mx-auto md:ml-auto md:mr-0"
           >
-            <div className="rounded-2xl border border-border bg-surface p-3 sm:p-3.5 shadow-[0_1px_0_rgba(255,255,255,0.6)_inset]">
-              <ParallaxFrame
-                offset={18}
-                className="relative aspect-[4/4.3] w-full rounded-xl bg-surface-muted"
-              >
+            <div className="rounded-3xl border border-border bg-surface p-5 sm:p-6 shadow-[0_1px_0_rgba(255,255,255,0.6)_inset]">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-5">
+                <span>Portfolio ’26</span>
+                <span className="inline-flex items-center gap-1.5 text-foreground">
+                  <span className="w-1.5 h-1.5 rounded-full bg-status" />
+                  Live
+                </span>
+              </div>
+
+              {/* Clean circular crop matching user-img.png's studio vignette */}
+              <div className="relative mx-auto w-[190px] sm:w-[220px] md:w-[205px] lg:w-[240px] aspect-square rounded-full overflow-hidden ring-1 ring-border bg-black">
                 <Image
                   src="/user-img.png"
                   fill
                   alt={SITE.brand}
                   priority
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover object-top"
+                  sizes="(max-width: 768px) 220px, 240px"
+                  className="object-cover object-center"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-                  <div>
-                    <p className="text-xs font-semibold leading-tight">{SITE.brand}</p>
-                    <p className="font-mono text-[10px] opacity-80">UI · React · Next.js</p>
-                  </div>
-                  <Link
-                    href="/about"
-                    aria-label="Read more about ByMohammadTahir"
-                    className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/25 inline-flex items-center justify-center hover:bg-white hover:text-black transition-colors"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </ParallaxFrame>
-              <div className="flex items-center justify-between px-1 pt-3 pb-0.5 font-mono text-[11px] text-ink-muted">
-                <span>Portfolio ’26</span>
+              </div>
+
+              <div className="mt-5 text-center">
+                <p className="font-display text-lg font-medium tracking-[-0.02em] text-foreground">
+                  {SITE.brand}
+                </p>
+                <p className="font-mono text-[11px] text-ink-muted mt-0.5">
+                  UI · React · Next.js
+                </p>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-border flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
                 <a
                   href={SITE.emailHref}
-                  className="hover:text-foreground transition-colors truncate ml-3"
+                  className="hover:text-foreground transition-colors truncate"
                 >
                   {SITE.email}
                 </a>
+                <Link
+                  href="/about"
+                  aria-label="Read more about ByMohammadTahir"
+                  className="w-7 h-7 rounded-full border border-border bg-background text-foreground inline-flex items-center justify-center flex-shrink-0 hover:bg-foreground hover:text-background hover:border-foreground transition-colors"
+                >
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </motion.div>
