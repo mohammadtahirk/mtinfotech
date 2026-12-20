@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { buildInquiryEmailHtml, buildInquiryEmailText } from "@/lib/emailTemplate";
+import { Resend } from "resend";
+import { render } from "@react-email/render";
+import InquiryEmail from "../../../../components/emails/InquiryEmail";
 import { SITE } from "@/data/portfolio";
 
 export async function POST(request) {
@@ -27,36 +29,49 @@ export async function POST(request) {
     }
 
     const resendKey = process.env.RESEND_API_KEY;
-
-    // If Resend is not configured yet, signal client to use FormSubmit AJAX fallback cleanly.
     if (!resendKey) {
       return NextResponse.json({ ok: false, fallback: true }, { status: 200 });
     }
 
+    const sentAt = new Intl.DateTimeFormat("en-IN", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "Asia/Kolkata",
+    }).format(new Date());
+
+    const emailComponent = (
+      <InquiryEmail
+        name={name}
+        email={email}
+        phone={phone}
+        projectType={projectType}
+        message={message}
+        sentAt={sentAt}
+      />
+    );
+
+    const [html, text] = await Promise.all([
+      render(emailComponent),
+      render(emailComponent, { plainText: true }),
+    ]);
+
+    const resend = new Resend(resendKey);
     const fromAddress =
       process.env.RESEND_FROM_EMAIL || "ByMohammadTahir <onboarding@resend.dev>";
 
-    const resendRes = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromAddress,
-        to: [SITE.email],
-        reply_to: email,
-        subject: `New Inquiry: ${projectType} — ${name}`,
-        html: buildInquiryEmailHtml({ name, email, phone, projectType, message }),
-        text: buildInquiryEmailText({ name, email, phone, projectType, message }),
-      }),
+    const { error } = await resend.emails.send({
+      from: fromAddress,
+      to: [SITE.email],
+      replyTo: email,
+      subject: `New Inquiry: ${projectType} — ${name}`,
+      html,
+      text,
     });
 
-    if (!resendRes.ok) {
-      const errText = await resendRes.text().catch(() => "");
-      console.error("Resend delivery failed:", resendRes.status, errText);
+    if (error) {
+      console.error("Resend SDK error:", error);
       return NextResponse.json(
-        { ok: false, fallback: true, error: "Primary email delivery failed." },
+        { ok: false, fallback: true, error: error.message || "Email delivery failed." },
         { status: 200 }
       );
     }
