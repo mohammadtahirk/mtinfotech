@@ -8,6 +8,7 @@ import FeaturedWork from "../../components/FeaturedWork/index.jsx";
 import Services from "../../components/Services/Services.jsx";
 import Process from "../../components/Process/index.jsx";
 import WorkHistory from "../../components/WorkHistory/WorkHistory.jsx";
+import Toolkit from "../../components/Toolkit/index.jsx";
 import Heighlights from "../../components/Heighlights/Heighlights.jsx";
 import Faq from "../../components/FAQ/index.jsx";
 
@@ -42,6 +43,7 @@ export default function Home() {
       <Services />
       <Process />
       <WorkHistory />
+      <Toolkit />
       <Heighlights />
       <Faq />
     </main>
