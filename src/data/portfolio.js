@@ -239,6 +239,55 @@ export const PROJECTS = [
       },
     ],
   },
+  {
+    id: 5,
+    slug: "naqsh-e-pairahan",
+    index: "05",
+    title: "Naqsh e Pairahan",
+    shortTitle: "Naqsh e Pairahan",
+    headline: "Editorial brand & storefront UI",
+    headlineAccent: "designed in Figma for Naqsh e Pairahan",
+    client: "Naqsh e Pairahan",
+    category: "UI/UX Figma",
+    platformLabel: "Figma • UI/UX Design",
+    region: "Brand & Web Design",
+    year: "2024",
+    url: "https://www.figma.com/design/H1ZD2bz9qhnL5MaKV86pL8/Naqsh-e-pairahan?node-id=0-1&t=0W8sEgUteZUxfHH2-0",
+    actionLabel: "View Figma file",
+    actionDomain: "figma.com",
+    tags: ["Figma", "UI/UX Design", "Brand Web Design", "Visual System"],
+    summary:
+      "UI/UX web design created in Figma for Naqsh e Pairahan, pairing refined editorial hierarchy and structured section layouts for a memorable, modern brand presence.",
+    image: "/about-us.jpg",
+    tint: "#f4ebe6",
+    outcomes: [
+      { label: "Deliverable", value: "Figma UI/UX design file" },
+      { label: "Focus", value: "Brand storytelling & layout" },
+      { label: "Handoff", value: "Ready for responsive build" },
+    ],
+    highlights: [
+      "Crafted visual hierarchy and spacing cadence tailored to highlight the Naqsh e Pairahan brand identity.",
+      "Clean, organized Figma sections structured for intuitive browsing across key pages.",
+      "Prepared with consistent layout framing for smooth handoff into development.",
+    ],
+    process: [
+      {
+        step: "01",
+        title: "Brand Direction & Structure",
+        detail: "Organized page flow and focal points to showcase Naqsh e Pairahan with calm editorial clarity.",
+      },
+      {
+        step: "02",
+        title: "UI Design in Figma",
+        detail: "Built cohesive typography scales, imagery framing, and balanced section spacing across the canvas.",
+      },
+      {
+        step: "03",
+        title: "Handoff Readiness",
+        detail: "Kept frames and visual styling clean so the design translates faithfully into responsive code.",
+      },
+    ],
+  },
 ];
 
 export const SERVICES = [
