@@ -56,7 +56,7 @@ export function BlurText({
           {...(inView
             ? {
                 whileInView: { opacity: 1, filter: "blur(0px)", y: 0 },
-                viewport: { once: true, amount: 0.4 },
+                viewport: { once: true, amount: "some" },
               }
             : {
                 animate: { opacity: 1, filter: "blur(0px)", y: 0 },
@@ -77,24 +77,35 @@ export function BlurText({
 
 /**
  * Annnimate / Motion.dev inspired masked slide-up reveal.
+ * Triggers whileInView on the un-translated outer wrapper so the clipped
+ * inner span can never get stuck invisible below the overflow boundary.
  */
 export function SplitReveal({ children, delay = 0, className = "" }) {
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <motion.span
+      className={`block overflow-hidden ${className}`}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: "some" }}
+    >
       <motion.span
         className="block will-change-transform"
-        initial={{ y: "105%", opacity: 0.2 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{
-          duration: 0.68,
-          delay,
-          ease: EDITORIAL_EASE,
+        variants={{
+          hidden: { y: "100%", opacity: 0 },
+          visible: {
+            y: "0%",
+            opacity: 1,
+            transition: {
+              duration: 0.65,
+              delay,
+              ease: EDITORIAL_EASE,
+            },
+          },
         }}
       >
         {children}
       </motion.span>
-    </span>
+    </motion.span>
   );
 }
 
@@ -114,7 +125,7 @@ export function FadeUp({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.6, delay, ease: EDITORIAL_EASE }}
     >
       {children}
@@ -131,7 +142,7 @@ export function StaggerGrid({ children, className = "", stagger = 0.08 }) {
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: "some" }}
       variants={{
         hidden: {},
         visible: {
@@ -245,7 +256,7 @@ export function MagneticButton({ children, className = "", strength = 0.22 }) {
  */
 export function NumberTicker({ value, className = "", duration = 1.25 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const isInView = useInView(ref, { once: true, amount: "some" });
 
   const match = String(value).match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
   const prefix = match ? match[1] : "";

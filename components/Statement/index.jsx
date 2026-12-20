@@ -7,7 +7,7 @@ import { SITE } from "@/data/portfolio";
 
 export default function Statement() {
   return (
-    <section className="py-16 sm:py-24 lg:py-28 border-b border-border bg-surface">
+    <section className="py-14 sm:py-16 lg:py-20 border-b border-border bg-surface">
       <div className="container mx-auto">
         {/* Top Manifesto Headline */}
         <div className="max-w-5xl">
@@ -33,7 +33,7 @@ export default function Statement() {
         </div>
 
         {/* Bottom Signature Row: Interactive Halftone Wordmark + Mini Portrait Note */}
-        <div className="mt-14 sm:mt-20 lg:mt-24 pt-10 border-t border-border grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+        <div className="mt-10 sm:mt-14 lg:mt-16 pt-8 sm:pt-10 border-t border-border grid lg:grid-cols-12 gap-8 lg:gap-8 items-end">
           {/* Left: Interactive Halftone Dot Wordmark */}
           <FadeUp className="lg:col-span-8 xl:col-span-9 min-w-0">
             <HalftoneWordmark text="mohammad tahir" />
