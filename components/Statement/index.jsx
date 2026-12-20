@@ -1,60 +1,78 @@
 'use client';
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { FadeUp, SplitReveal } from "../Motion";
+import HalftoneWordmark from "../HalftoneWordmark";
 import { SITE } from "@/data/portfolio";
 
 export default function Statement() {
   return (
-    <section className="py-16 sm:py-24 lg:py-28 border-b border-border bg-surface/50">
+    <section className="py-16 sm:py-24 lg:py-28 border-b border-border bg-surface">
       <div className="container mx-auto">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-          <div className="lg:col-span-9">
-            <FadeUp y={12}>
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted block mb-5">
-                Philosophy
-              </span>
-            </FadeUp>
-            <p className="font-display text-2xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-medium tracking-[-0.04em] leading-[1.08] text-foreground">
-              <SplitReveal delay={0.04}>
-                Great websites don&apos;t need louder effects.
-              </SplitReveal>
-              <SplitReveal delay={0.14}>
-                They need{" "}
-                <span className="font-display font-light text-accent">
-                  sharper structure,
-                </span>
-              </SplitReveal>
-              <SplitReveal delay={0.24}>
-                responsive precision, and code that feels effortless on every screen.
-              </SplitReveal>
-            </p>
-          </div>
-          <FadeUp
-            delay={0.22}
-            className="lg:col-span-3 flex flex-col items-start lg:items-end justify-end gap-4"
-          >
-            <p className="text-sm text-ink-2 leading-relaxed lg:text-right max-w-xs">
-              Turning Figma files into production React, Next.js, Webflow &amp; Elementor experiences since 2020.
-            </p>
-            <Link
-              href="/about"
-              className="editorial-link font-mono text-xs uppercase tracking-[0.12em] text-foreground"
-            >
-              <span>Read my story</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
+        {/* Top Manifesto Headline */}
+        <div className="max-w-5xl">
+          <FadeUp y={12}>
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted block mb-5">
+              Philosophy
+            </span>
           </FadeUp>
+          <p className="font-display text-2xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-medium tracking-[-0.04em] leading-[1.08] text-foreground">
+            <SplitReveal delay={0.04}>
+              Great websites don&apos;t need louder effects.
+            </SplitReveal>
+            <SplitReveal delay={0.14}>
+              They need{" "}
+              <span className="font-display font-light text-accent">
+                sharper structure,
+              </span>
+            </SplitReveal>
+            <SplitReveal delay={0.24}>
+              responsive precision, and code that feels effortless on every screen.
+            </SplitReveal>
+          </p>
         </div>
 
-        <FadeUp
-          delay={0.28}
-          y={12}
-          className="mt-12 sm:mt-16 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-ink-muted"
-        >
-          <span>{SITE.brand}</span>
-          <span>Design Systems · Responsive UI · Fast Frontend</span>
-        </FadeUp>
+        {/* Bottom Signature Row: Interactive Halftone Wordmark + Mini Portrait Note */}
+        <div className="mt-14 sm:mt-20 lg:mt-24 pt-10 border-t border-border grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+          {/* Left: Interactive Halftone Dot Wordmark */}
+          <FadeUp className="lg:col-span-8 xl:col-span-9 min-w-0">
+            <HalftoneWordmark text="mohammad tahir" />
+          </FadeUp>
+
+          {/* Right: Avatar + Handwritten Label + Personal Note */}
+          <FadeUp
+            delay={0.15}
+            className="lg:col-span-4 xl:col-span-3 flex flex-col gap-5 max-w-xs"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="relative w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full overflow-hidden bg-black ring-1 ring-border flex-shrink-0">
+                <Image
+                  src="/user-img.png"
+                  fill
+                  alt={SITE.brand}
+                  sizes="70px"
+                  className="object-cover object-center"
+                />
+              </div>
+              <p className="font-hand text-2xl sm:text-[26px] leading-[0.95] text-ink-2 -rotate-6 select-none">
+                Your
+                <br />
+                Designer
+              </p>
+            </div>
+
+            <p className="text-sm sm:text-[15px] text-ink-2 leading-relaxed">
+              I start from the problem, not the screen list — design the cleanest structure, build it in React &amp; Next.js, and stay through every responsive detail. If your website feels harder than it should,{" "}
+              <Link
+                href="/contact"
+                className="text-foreground font-medium underline underline-offset-4 decoration-border-strong hover:decoration-accent hover:text-accent transition-colors"
+              >
+                let&apos;s talk
+              </Link>
+              .
+            </p>
+          </FadeUp>
+        </div>
       </div>
     </section>
   );

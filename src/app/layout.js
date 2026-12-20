@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter_Tight, JetBrains_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer/Footer";
@@ -25,6 +25,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-hand",
+  display: "swap",
+});
+
 export const metadata = {
   title: "ByMohammadTahir | Frontend Developer & Web Designer",
   description:
@@ -48,7 +54,7 @@ export default function RootLayout({ children }) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolageGrotesque.variable} ${interTight.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

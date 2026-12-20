@@ -25,6 +25,7 @@ module.exports = {
         display: ["var(--font-display)", "Bricolage Grotesque", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "Inter Tight", "Inter", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "JetBrains Mono", "ui-monospace", "monospace"],
+        hand: ["var(--font-hand)", "Caveat", "cursive"],
       },
       colors: {
         border: "var(--line)",
