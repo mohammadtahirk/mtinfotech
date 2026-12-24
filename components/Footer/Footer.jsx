@@ -5,6 +5,7 @@ import { SITE } from "@/data/portfolio";
 import { useTheme } from "../ThemeProvider";
 import LiveClock from "../LiveClock";
 import LinkedInIcon from "../CommenElements/LinkedInIcon";
+import FooterParticlesWordmark from "../FooterParticlesWordmark";
 import { FadeUp, MagneticButton, SpotlightCard } from "../Motion";
 
 const Footer = () => {
@@ -185,11 +186,9 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Giant Brand Wordmark */}
-        <div className="pt-4 pb-6 border-t border-footer-line select-none overflow-hidden" aria-hidden="true">
-          <p className="text-[clamp(1.55rem,9.4vw,8.4rem)] font-semibold tracking-[-0.05em] leading-[0.9] text-white/[0.08] whitespace-nowrap text-center">
-            {SITE.brand}
-          </p>
+        {/* Giant Interactive Pin-Particle Brand Wordmark (Negative Repel Hover) */}
+        <div className="pt-4 pb-6 border-t border-footer-line overflow-hidden">
+          <FooterParticlesWordmark text={SITE.brand} />
         </div>
 
         {/* Bottom Copyright + Theme Toggle + Back to Top */}
