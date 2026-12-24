@@ -10,12 +10,21 @@ export async function POST(request) {
     const name = String(body?.name || "").trim();
     const email = String(body?.email || "").trim();
     const phone = String(body?.phone || "").trim();
-    const projectType = String(body?.projectType || "Web Design & Development").trim();
+    const business = String(body?.business || "").trim();
+    const location = String(body?.location || "").trim();
+    const website = String(body?.website || "").trim();
+    const services = Array.isArray(body?.services) ? body.services.filter(Boolean) : [];
+    const projectType =
+      services.length > 0
+        ? services.join(", ")
+        : String(body?.projectType || "Web Design & Development").trim();
+    const budget = String(body?.budget || "").trim();
+    const timeline = String(body?.timeline || "").trim();
     const message = String(body?.message || "").trim();
 
     if (!name || !email || !message) {
       return NextResponse.json(
-        { ok: false, error: "Please fill in your name, email, and message." },
+        { ok: false, error: "Please fill in your name, email, and project description." },
         { status: 400 }
       );
     }
@@ -44,7 +53,12 @@ export async function POST(request) {
         name={name}
         email={email}
         phone={phone}
+        business={business}
+        location={location}
+        website={website}
         projectType={projectType}
+        budget={budget}
+        timeline={timeline}
         message={message}
         sentAt={sentAt}
       />
@@ -63,7 +77,7 @@ export async function POST(request) {
       from: fromAddress,
       to: [SITE.email],
       replyTo: email,
-      subject: `New Inquiry: ${projectType} — ${name}`,
+      subject: `New Inquiry: ${name}${budget ? ` (${budget})` : ""} — ByMohammadTahir`,
       html,
       text,
     });

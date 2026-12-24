@@ -18,7 +18,12 @@ export default function InquiryEmail({
   name = "Client",
   email = "client@example.com",
   phone = "",
+  business = "",
+  location = "",
+  website = "",
   projectType = "Web Design & Development",
+  budget = "",
+  timeline = "",
   message = "",
   sentAt = "",
 }) {
@@ -37,7 +42,7 @@ export default function InquiryEmail({
   return (
     <Html lang="en">
       <Head />
-      <Preview>{`New ${projectType} inquiry from ${name}`}</Preview>
+      <Preview>{`New inquiry from ${name}${budget ? ` (${budget})` : ""}`}</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>
           {/* Top Brand Bar */}
@@ -62,7 +67,7 @@ export default function InquiryEmail({
 
           {/* Hero Title */}
           <Section style={styles.hero}>
-            <Text style={styles.eyebrow}>01 &mdash; Contact Form</Text>
+            <Text style={styles.eyebrow}>01 &mdash; Project Inquiry</Text>
             <Heading as="h1" style={styles.heading}>
               New project inquiry{" "}
               <span style={styles.headingMuted}>from {name}.</span>
@@ -82,13 +87,54 @@ export default function InquiryEmail({
                 </Link>
               }
             />
-            <Hr style={styles.rule} />
-            <DetailRow label="Phone / WA" value={phone || "Not provided"} />
+            {phone ? (
+              <>
+                <Hr style={styles.rule} />
+                <DetailRow label="Phone / WA" value={phone} />
+              </>
+            ) : null}
+            {business ? (
+              <>
+                <Hr style={styles.rule} />
+                <DetailRow label="Business" value={business} />
+              </>
+            ) : null}
+            {location ? (
+              <>
+                <Hr style={styles.rule} />
+                <DetailRow label="Location" value={location} />
+              </>
+            ) : null}
+            {website ? (
+              <>
+                <Hr style={styles.rule} />
+                <DetailRow
+                  label="Website"
+                  value={
+                    <Link href={website} style={styles.accentLink}>
+                      {website}
+                    </Link>
+                  }
+                />
+              </>
+            ) : null}
             <Hr style={styles.rule} />
             <DetailRow
-              label="Project Type"
+              label="Support Needed"
               value={<span style={styles.pill}>{projectType}</span>}
             />
+            {budget ? (
+              <>
+                <Hr style={styles.rule} />
+                <DetailRow label="Budget Range" value={budget} bold />
+              </>
+            ) : null}
+            {timeline ? (
+              <>
+                <Hr style={styles.rule} />
+                <DetailRow label="Start Date" value={timeline} />
+              </>
+            ) : null}
             {sentAt ? (
               <>
                 <Hr style={styles.rule} />
@@ -100,7 +146,7 @@ export default function InquiryEmail({
 
           {/* Message Box */}
           <Section style={styles.messageSection}>
-            <Text style={styles.label}>Message</Text>
+            <Text style={styles.label}>About the project</Text>
             <Section style={styles.messageBox}>
               <Text style={styles.messageText}>{message}</Text>
             </Section>
@@ -132,7 +178,7 @@ export default function InquiryEmail({
               </Column>
               <Column align="right">
                 <Text style={styles.footerMeta}>
-                  Surat, India &middot; Portfolio Inquiry
+                  Surat, India &middot; Project Inquiry
                 </Text>
               </Column>
             </Row>
