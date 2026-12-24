@@ -29,19 +29,29 @@ export default function Header({ id }) {
     setMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <header
-      id={id}
-      data-scrolled={scrolled}
-      className={`site-header-glass fixed top-0 inset-x-0 z-50 ${
-        scrolled ? "py-2.5 sm:py-3" : "py-4 sm:py-5"
-      }`}
-    >
+    <>
+      <header
+        id={id}
+        data-scrolled={scrolled}
+        className={`site-header-glass fixed top-0 inset-x-0 z-50 ${
+          scrolled ? "py-2.5 sm:py-3" : "py-4 sm:py-5"
+        }`}
+      >
       <div className="container mx-auto">
         <div className="grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3">
           {/* Left: Floating Pill Navigation (Desktop) */}
@@ -142,21 +152,28 @@ export default function Header({ id }) {
             </button>
           </div>
         </div>
-      </div>
+        </div>
+      </header>
 
-      {/* Mobile Full-Height Drawer */}
+      {/* Mobile Full-Height Drawer — sibling outside <header> so backdrop-filter never traps position:fixed */}
       <div
-        className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-300 ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        aria-hidden={!menuOpen}
+        className={`lg:hidden fixed inset-0 z-[80] transition-opacity duration-300 ${
+          menuOpen
+            ? "opacity-100 pointer-events-auto visible"
+            : "opacity-0 pointer-events-none invisible"
         }`}
       >
         <div
-          className="absolute inset-0 bg-black/45 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/55 backdrop-blur-sm"
           onClick={() => setMenuOpen(false)}
           aria-hidden="true"
         />
-        <div
-          className={`absolute top-0 right-0 h-full w-[min(86vw,340px)] bg-background border-l border-border p-6 flex flex-col justify-between transition-transform duration-300 ease-out ${
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className={`fixed top-0 right-0 h-full h-[100dvh] w-[min(86vw,340px)] bg-background border-l border-border p-6 flex flex-col justify-between overflow-y-auto shadow-2xl transition-transform duration-300 ease-out ${
             menuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -169,16 +186,17 @@ export default function Header({ id }) {
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
-                className="w-8 h-8 rounded-full border border-border inline-flex items-center justify-center text-foreground"
+                className="w-9 h-9 rounded-full border border-border bg-surface inline-flex items-center justify-center text-foreground hover:border-border-strong transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <ul className="mt-6 flex flex-col divide-y divide-border">
+            <ul className="mt-4 flex flex-col divide-y divide-border">
               <li>
                 <Link
                   href="/"
+                  onClick={() => setMenuOpen(false)}
                   className={`py-4 flex items-center justify-between text-2xl font-medium tracking-tight ${
                     isActive("/") ? "text-accent" : "text-foreground"
                   }`}
@@ -191,6 +209,7 @@ export default function Header({ id }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    onClick={() => setMenuOpen(false)}
                     className={`py-4 flex items-center justify-between text-2xl font-medium tracking-tight ${
                       isActive(item.href) ? "text-accent" : "text-foreground"
                     }`}
@@ -205,13 +224,13 @@ export default function Header({ id }) {
             </ul>
           </div>
 
-          <div className="pt-6 border-t border-border space-y-4">
-            <div className="flex items-center justify-between text-xs text-ink-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-status" />
-                {SITE.availabilityShort}
+          <div className="pt-6 mt-6 border-t border-border space-y-3.5">
+            <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+              <span className="inline-flex items-center gap-1.5 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-status flex-shrink-0" />
+                <span className="truncate">{SITE.availabilityShort}</span>
               </span>
-              <LiveClock />
+              <LiveClock className="flex-shrink-0" />
             </div>
             <a
               href={SITE.resumeHref}
@@ -224,6 +243,7 @@ export default function Header({ id }) {
             <div className="grid grid-cols-2 gap-2.5">
               <Link
                 href={SITE.phoneHref}
+                onClick={() => setMenuOpen(false)}
                 className="keycap-btn text-center py-2.5 px-3 rounded-full text-xs font-medium"
               >
                 Book a call
@@ -238,8 +258,8 @@ export default function Header({ id }) {
               </a>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
-    </header>
+    </>
   );
 }
